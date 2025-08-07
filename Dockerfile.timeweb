@@ -7,8 +7,8 @@ WORKDIR /app
 # Копирование package.json и package-lock.json
 COPY package*.json ./
 
-# Установка зависимостей
-RUN npm ci --only=production
+# Установка ВСЕХ зависимостей (включая dev для сборки)
+RUN npm ci
 
 # Копирование исходного кода
 COPY . .
@@ -16,13 +16,16 @@ COPY . .
 # Сборка приложения TypeScript -> JavaScript
 RUN npm run build
 
+# Удаление dev зависимостей после сборки
+RUN npm ci --only=production && npm cache clean --force
+
 # Создание пользователя для безопасности
 RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nextjs -u 1001
+RUN adduser -S pricedoc -u 1001
 
 # Изменение владельца файлов
-RUN chown -R nextjs:nodejs /app
-USER nextjs
+RUN chown -R pricedoc:nodejs /app
+USER pricedoc
 
 # Открытие порта
 EXPOSE 3000
