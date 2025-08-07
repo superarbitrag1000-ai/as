@@ -11,22 +11,15 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - SESSION_SECRET=super-admin-secret-key-2024
-      - DATABASE_URL=${DATABASE_URL}
+      - DATABASE_URL=postgresql://pricedoc:pricedoc123@postgres:5432/pricedoc
     depends_on:
       - postgres
-    restart: unless-stopped
 
   postgres:
-    image: postgres:16
+    image: postgres:16-alpine
     environment:
       POSTGRES_DB: pricedoc
       POSTGRES_USER: pricedoc
       POSTGRES_PASSWORD: pricedoc123
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
-    restart: unless-stopped
-
-volumes:
-  postgres_data:
