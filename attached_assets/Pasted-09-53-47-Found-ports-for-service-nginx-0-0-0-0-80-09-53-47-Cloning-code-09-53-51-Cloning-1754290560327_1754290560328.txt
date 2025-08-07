@@ -1,0 +1,124 @@
+09:53:47 | Found ports for service nginx: ('0.0.0.0', 80)
+09:53:47 | Cloning code
+09:53:51 | Cloning code
+09:53:55 | Building final layer
+09:53:56 | DEBUG | #0 building with "default" instance using docker driver
+09:53:56 | DEBUG | 
+09:53:56 | DEBUG | #1 [internal] load build definition from Dockerfile
+09:53:56 | DEBUG | #1 transferring dockerfile: 898B 0.0s done
+09:53:56 | DEBUG | #1 DONE 0.1s
+09:53:56 | DEBUG | 
+09:53:56 | DEBUG | #2 [internal] load metadata for docker.io/library/node:20-alpine
+09:53:59 | DEBUG | #2 DONE 2.2s
+09:53:59 | DEBUG | 
+09:53:59 | DEBUG | #3 [internal] load .dockerignore
+09:53:59 | DEBUG | #3 transferring context: 2B 0.0s done
+09:53:59 | DEBUG | #3 DONE 0.1s
+09:53:59 | DEBUG | 
+09:53:59 | DEBUG | #4 [1/9] FROM docker.io/library/node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799
+09:53:59 | DEBUG | #4 resolve docker.io/library/node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 0.0s done
+09:53:59 | DEBUG | #4 sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 7.67kB / 7.67kB done
+09:53:59 | DEBUG | #4 sha256:ae6ee91a652d927de01d550c29f863a52f1da390c89df95f3ceba256d1e62604 1.72kB / 1.72kB done
+09:53:59 | DEBUG | #4 sha256:7cdef5a331927fafa250be6166052d8599bf5eb7b014342538c2cc79b70a081f 6.42kB / 6.42kB done
+09:53:59 | DEBUG | #4 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 0B / 3.80MB 0.1s
+09:53:59 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 0B / 42.99MB 0.1s
+09:53:59 | DEBUG | #4 sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 0B / 1.26MB 0.2s
+09:53:59 | DEBUG | #4 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 3.80MB / 3.80MB 0.6s
+09:53:59 | DEBUG | #4 extracting sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8
+09:54:00 | DEBUG | #4 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 3.80MB / 3.80MB 0.7s done
+09:54:00 | DEBUG | #4 sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 1.26MB / 1.26MB 0.8s
+09:54:00 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 5.24MB / 42.99MB 1.0s
+09:54:00 | DEBUG | #4 sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 1.26MB / 1.26MB 0.9s done
+09:54:00 | DEBUG | #4 sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809 0B / 445B 1.0s
+09:54:00 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 11.53MB / 42.99MB 1.4s
+09:54:00 | DEBUG | #4 sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809 445B / 445B 1.3s done
+09:54:00 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 16.72MB / 42.99MB 1.7s
+09:54:01 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 21.20MB / 42.99MB 2.0s
+09:54:01 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 25.17MB / 42.99MB 2.3s
+09:54:01 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 30.11MB / 42.99MB 2.6s
+09:54:02 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 32.51MB / 42.99MB 2.9s
+09:54:02 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 36.70MB / 42.99MB 3.1s
+09:54:02 | DEBUG | #4 extracting sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 2.4s done
+09:54:02 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 39.85MB / 42.99MB 3.5s
+09:54:02 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 42.99MB / 42.99MB 3.8s
+09:54:03 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 42.99MB / 42.99MB 3.8s done
+09:54:03 | DEBUG | #4 extracting sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e
+09:54:05 | DEBUG | #4 ...
+09:54:05 | DEBUG | 
+09:54:05 | DEBUG | #5 [internal] load build context
+09:54:05 | DEBUG | #5 transferring context: 53.55MB 6.3s done
+09:54:05 | DEBUG | #5 DONE 6.5s
+09:54:05 | DEBUG | 
+09:54:05 | DEBUG | #4 [1/9] FROM docker.io/library/node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799
+09:54:08 | DEBUG | #4 extracting sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 5.0s
+09:54:13 | DEBUG | #4 extracting sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 10.3s
+09:54:14 | DEBUG | #4 extracting sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 10.7s done
+09:54:14 | DEBUG | #4 extracting sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2
+09:54:14 | DEBUG | #4 extracting sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 0.3s done
+09:54:14 | DEBUG | #4 extracting sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809
+09:54:15 | DEBUG | #4 extracting sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809 done
+09:54:15 | DEBUG | #4 DONE 16.0s
+09:54:15 | DEBUG | 
+09:54:15 | DEBUG | #6 [2/9] WORKDIR /app
+09:54:15 | DEBUG | #6 DONE 0.1s
+09:54:15 | DEBUG | 
+09:54:15 | DEBUG | #7 [3/9] COPY package*.json ./
+09:54:15 | DEBUG | #7 DONE 0.1s
+09:54:15 | DEBUG | 
+09:54:15 | DEBUG | #8 [4/9] RUN npm ci --only=production
+09:54:17 | DEBUG | #8 1.993 npm warn config only Use `--omit=dev` to omit dev dependencies from the install.
+09:54:49 | DEBUG | #8 34.34 npm warn deprecated har-validator@5.1.5: this library is no longer supported
+09:54:51 | DEBUG | #8 35.78 npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+09:54:57 | DEBUG | #8 42.08 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+09:55:04 | DEBUG | #8 49.25 npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+09:55:28 | DEBUG | #8 72.66 
+09:55:28 | DEBUG | #8 72.66 added 694 packages, and audited 695 packages in 1m
+09:55:28 | DEBUG | #8 72.66 
+09:55:28 | DEBUG | #8 72.66 136 packages are looking for funding
+09:55:28 | DEBUG | #8 72.66   run `npm fund` for details
+09:55:28 | DEBUG | #8 72.67 
+09:55:28 | DEBUG | #8 72.67 7 vulnerabilities (1 low, 4 moderate, 2 critical)
+09:55:28 | DEBUG | #8 72.67 
+09:55:28 | DEBUG | #8 72.67 To address issues that do not require attention, run:
+09:55:28 | DEBUG | #8 72.67   npm audit fix
+09:55:28 | DEBUG | #8 72.67 
+09:55:28 | DEBUG | #8 72.67 To address all issues (including breaking changes), run:
+09:55:28 | DEBUG | #8 72.67   npm audit fix --force
+09:55:28 | DEBUG | #8 72.67 
+09:55:28 | DEBUG | #8 72.67 Run `npm audit` for details.
+09:55:28 | DEBUG | #8 72.67 npm notice
+09:55:28 | DEBUG | #8 72.67 npm notice New major version of npm available! 10.8.2 -> 11.5.2
+09:55:28 | DEBUG | #8 72.67 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.5.2
+09:55:28 | DEBUG | #8 72.67 npm notice To update run: npm install -g npm@11.5.2
+09:55:28 | DEBUG | #8 72.67 npm notice
+09:55:28 | DEBUG | #8 DONE 73.3s
+09:55:28 | DEBUG | 
+09:55:28 | DEBUG | #9 [5/9] COPY . .
+09:55:29 | DEBUG | #9 DONE 0.5s
+09:55:29 | DEBUG | 
+09:55:29 | DEBUG | #10 [6/9] RUN npm run build
+09:55:30 | DEBUG | #10 1.035 
+09:55:30 | DEBUG | #10 1.035 > rest-express@1.0.0 build
+09:55:30 | DEBUG | #10 1.035 > vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+09:55:30 | DEBUG | #10 1.035 
+09:55:30 | DEBUG | #10 1.049 sh: vite: not found
+09:55:30 | DEBUG | #10 ERROR: process "/bin/sh -c npm run build" did not complete successfully: exit code: 127
+09:55:30 | DEBUG | ------
+09:55:30 | DEBUG |  > [6/9] RUN npm run build:
+09:55:30 | DEBUG | 1.035 
+09:55:30 | DEBUG | 1.035 > rest-express@1.0.0 build
+09:55:30 | DEBUG | 1.035 > vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+09:55:30 | DEBUG | 1.035 
+09:55:30 | DEBUG | 1.049 sh: vite: not found
+09:55:30 | DEBUG | ------
+09:55:30 | DEBUG | Dockerfile:17
+09:55:30 | DEBUG | --------------------
+09:55:30 | DEBUG |   15 |     
+09:55:30 | DEBUG |   16 |     # Собираем проект
+09:55:30 | DEBUG |   17 | >>> RUN npm run build
+09:55:30 | DEBUG |   18 |     
+09:55:30 | DEBUG |   19 |     # Создаем пользователя для безопасности
+09:55:30 | DEBUG | --------------------
+09:55:30 | DEBUG | ERROR: failed to build: failed to solve: process "/bin/sh -c npm run build" did not complete successfully: exit code: 127
+09:55:30 | Layer None built successfully
+09:55:30 | ERROR | Deploy error

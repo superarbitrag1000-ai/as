@@ -1,0 +1,33 @@
+
+﻿
+chunk-RPCDYKBN.js?v=5313af8d:21551 Download the React DevTools for a better development experience: https://reactjs.org/link/react-devtools
+SuperAdminDoctorForm.tsx:624 📋 SuperAdmin Doctor Form Submit Data: 
+{clinicId: 'c128947c-1ccc-4819-955d-c535bcf0644e', firstName: 'Макс', lastName: '22222', middleName: '', specialties: Array(1), …}
+SuperAdminDoctorForm.tsx:625 🎯 Practice Start Year: 2001 Type: string
+SuperAdminDoctorForm.tsx:286 📚 Образование добавлено в FormData: 
+[]
+SuperAdminDoctorForm.tsx:289 💼 Опыт работы добавлен в FormData: 
+[]
+SuperAdminDoctorForm.tsx:292 🎓 Профессиональное развитие добавлено в FormData: 
+[]
+SuperAdminDoctorForm.tsx:306 🚀 Отправка запроса врача: 
+{url: '/api/admin/doctors', method: 'POST', formDataKeys: Array(14), practiceStartYear: '2001', allFormData: {…}}
+SuperAdminDoctorForm.tsx:319 📥 Ответ сервера: 
+{status: 200, statusText: 'OK', ok: true}
+SuperAdminDoctorForm.tsx:332 ✅ Успешный ответ: 
+{id: '248a12df-7732-4214-b895-793879fbbb15', firstName: 'Макс', lastName: '22222', middleName: '', specialties: Array(1), …}
+SuperAdminDoctorForm.tsx:624 📋 SuperAdmin Doctor Form Submit Data: 
+{clinicId: 'c128947c-1ccc-4819-955d-c535bcf0644e', firstName: 'Макс', lastName: '22222', middleName: '', specialties: Array(1), …}
+SuperAdminDoctorForm.tsx:625 🎯 Practice Start Year: 2002 Type: string
+SuperAdminDoctorForm.tsx:286 📚 Образование добавлено в FormData: 
+[]
+SuperAdminDoctorForm.tsx:289 💼 Опыт работы добавлен в FormData: 
+[]
+SuperAdminDoctorForm.tsx:292 🎓 Профессиональное развитие добавлено в FormData: 
+[]
+SuperAdminDoctorForm.tsx:306 🚀 Отправка запроса врача: 
+{url: '/api/admin/doctors/248a12df-7732-4214-b895-793879fbbb15', method: 'PUT', formDataKeys: Array(14), practiceStartYear: '2002', allFormData: {…}}
+SuperAdminDoctorForm.tsx:319 📥 Ответ сервера: 
+{status: 200, statusText: 'OK', ok: true}
+SuperAdminDoctorForm.tsx:332 ✅ Успешный ответ: 
+{id: '248a12df-7732-4214-b895-793879fbbb15', firstName: 'Макс', lastName: '22222', middleName: '', specialties: Array(1), …}

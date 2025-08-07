@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинский сервис - Вход</title>
+    <style>
+        /* Общие стили */
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Логотип и заголовок */
+        .header-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header-logo img {
+            height: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .header-text {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        /* Стили попапа авторизации */
+        .auth-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .auth-popup.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .popup-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            color: #242424;
+        }
+        
+        /* Табы */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #777;
+            transition: all 0.2s;
+        }
+        
+        .auth-tab.active {
+            color: #242424;
+            border-bottom: 2px solid #00ae9e;
+        }
+        
+        /* Формы */
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background-color: #fff;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #00ae9e;
+            box-shadow: 0 0 0 2px rgba(44,123,229,0.2);
+        }
+        
+        /* Маска для телефона */
+        .phone-input-container {
+            position: relative;
+        }
+        
+        .phone-prefix {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            pointer-events: none;
+        }
+        
+        .phone-input {
+            padding-left: 40px !important;
+        }
+        
+        /* Кнопки */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #03b9a8;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #00ae9e;
+        }
+        
+        .btn-secondary {
+            background: #fff;
+            color: #00ae9e;
+            border: 1px solid #00ae9e;
+        }
+
+        .btn-register {
+        margin-top: 10px !important; /* Добавляем !important для приоритета */
+    width: 100%;
+    
+}
+
+#registerClinicBtn {
+    margin-top: 10px !important;
+    display: block;
+    text-decoration: none; /* Убираем подчеркивание */
+    text-align: center;
+
+}
+
+        .btn-secondary:hover {
+            background: #00ae9e;
+            color: #fff;
+        }
+        
+        .btn-sms {
+            background: transparent;
+            color: #242424;
+            text-decoration: underline;
+            padding: 5px;
+            margin-top: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Чекбокс */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .checkbox-group a {
+            color: #01af9e;
+            text-decoration: none;
+        }
+        
+        /* Окно подтверждения */
+        .confirmation {
+            text-align: center;
+            display: none;
+            padding: 20px 0;
+        }
+        
+        .confirmation.active {
+            display: block;
+        }
+        
+        .confirmation-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #01af9e;
+        }
+        
+        .confirmation-phone {
+            font-weight: 600;
+            margin: 15px 0;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top-color: #01af9e;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Форма восстановления пароля */
+        .forgot-password {
+            text-align: right;
+            margin: 10px 0 20px;
+        }
+        
+        .forgot-password a {
+            color: #242424;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        
+        .back-to-login {
+            color: #01af9e;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Валидация */
+        .invalid {
+            border-color: #ff4444 !important;
+            background-color: #fff9f9;
+            animation: shake 0.5s;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            font-size: 14px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .success-message {
+            color: #00ae9e;
+            font-size: 14px;
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f0faf9;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+        
+        .required-field::after {
+            content: '*';
+            color: #ff4444;
+            margin-left: 4px;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        /* Улучшенный стиль для подтверждения SMS */
+        .sms-confirm-container {
+            margin-top: 20px;
+        }
+        
+        .sms-confirm-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .sms-confirm-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #01af9e;
+        }
+        
+        .sms-confirm-subtitle {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .sms-confirm-phone {
+            font-weight: 600;
+            color: #01af9e;
+            font-size: 16px;
+        }
+        
+        .sms-confirm-form {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        .sms-code-inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .sms-code-input {
+            width: 22%;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        .sms-confirm-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .sms-confirm-btn {
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        .sms-resend-link {
+            margin-top: 15px;
+            color: #242424;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        /* Капча */
+        .g-recaptcha {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Ссылка под кнопкой */
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .login-link a {
+            color: #00ae9e;
+            text-decoration: none;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .auth-popup {
+                max-width: 90%;
+                padding: 20px;
+            }
+            
+            .popup-title {
+                font-size: 20px;
+            }
+            
+            .auth-tab {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .sms-confirm-form {
+                max-width: 100%;
+            }
+            
+            input, select {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+    <!-- reCAPTCHA API -->
+    <script src="https://www.google.com/recaptcha/api.js?render=6LcZY4crAAAAAJqSWM---RW83Yk9N0gFos5pWOTM"></script>
+</head>
+<body>
+    <!-- Попап авторизации -->
+    <div class="auth-popup open" id="authPopup">
+        <div class="header-logo">
+            <img src="https://pricedoc.ru/img/prdoclogo.svg" alt="Логотип">
+        </div>
+        
+        <div class="popup-title">Войти в личный кабинет</div>
+        
+        <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="patient">Пациент</div>
+            <div class="auth-tab" data-tab="clinic">Клиника</div>
+        </div>
+        
+        <!-- Форма пациента -->
+        <div class="auth-form active" id="patientForm">
+            <div class="form-group">
+                <div class="phone-input-container">
+                    <span class="phone-prefix">+7</span>
+                    <input type="tel" class="phone-input" placeholder="(999) 999-99-99" id="phoneInput" maxlength="15" required>
+                </div>
+            </div>
+            
+            <!-- Капча для пациента -->
+            <div class="g-recaptcha" id="patientCaptcha"></div>
+            
+            <button class="btn" id="confirmBtn">Подтвердить</button>
+            
+            <button class="btn-sms" id="smsBtn">Подтвердить SMS</button>
+            
+            <div class="checkbox-group">
+                <input type="checkbox" id="agreementCheck" required>
+                <label for="agreementCheck">
+                    Нажимая кнопку "Подтвердить" вы соглашаетесь с 
+                    <a href="#">Пользовательским соглашением</a> и 
+                    <a href="#">Политикой обработки персональных данных</a>
+                </label>
+            </div>
+        </div>
+        
+        <!-- Форма клиники -->
+        <div class="auth-form" id="clinicForm">
+            <div class="form-group">
+                <input type="email" placeholder="Электронная почта" id="clinicEmail" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="password" placeholder="Пароль" id="clinicPassword" minlength="6" required>
+            </div>
+            
+            <!-- Капча для клиники -->
+            <div class="g-recaptcha" id="clinicCaptcha"></div>
+            
+            <div class="forgot-password">
+                <a href="#" id="forgotPasswordLink">Забыли пароль?</a>
+            </div>
+            
+            <button class="btn" id="loginClinicBtn">Войти</button>
+            
+            <a href="registration.html" class="btn btn-secondary" id="registerClinicBtn">Зарегистрироваться</a>
+        </div>
+        
+        <!-- Форма восстановления пароля -->
+        <div class="auth-form" id="forgotPasswordForm">
+            <div class="popup-title">Сменить пароль</div>
+            
+            <div class="form-group">
+                <label class="required-field">Электронная почта</label>
+                <input type="email" placeholder="Введите ваш email, указанный при регистрации" id="forgotPasswordEmail" required>
+            </div>
+            
+            <!-- Капча для восстановления пароля -->
+            <div class="g-recaptcha" id="forgotPasswordCaptcha"></div>
+            
+            <button class="btn" id="requestPasswordBtn">Запросить пароль</button>
+            
+            <div class="success-message" id="forgotPasswordSuccess">
+                Проверьте почту<br><br>
+                На почту вашего аккаунта было отправлено письмо с инструкцией по восстановлению пароля. 
+                Если вы не получили письмо в течение 5 минут, вы можете 
+                <a href="#" id="resendPasswordEmail">Отправить письмо повторно</a>
+            </div>
+            
+            <div class="text-center">
+                <a href="#" class="back-to-login" id="backToLoginLink">← Вернуться к входу</a>
+            </div>
+        </div>
+        
+        <!-- Окно подтверждения звонком -->
+        <div class="confirmation" id="callConfirmation">
+            <div class="confirmation-title">Подтверждение</div>
+            <div>Для подтверждения номера телефона позвоните на номер:</div>
+            <div class="confirmation-phone" id="confirmationPhoneNumber">+7 999 999-99-99</div>
+            <div class="spinner"></div>
+            <div>Ожидаем подтверждения номера...</div>
+        </div>
+        
+        <!-- Окно подтверждения SMS -->
+        <div class="confirmation" id="smsConfirmation">
+            <div class="sms-confirm-container">
+                <div class="sms-confirm-header">
+                    <div class="sms-confirm-title">Подтверждение по SMS</div>
+                    <div class="sms-confirm-subtitle">Мы отправили код подтверждения на номер:</div>
+                    <div class="sms-confirm-phone" id="smsConfirmationPhone">+7 (999) 999-99-99</div>
+                </div>
+                
+                <div class="sms-confirm-form">
+                    <div class="sms-code-inputs">
+                        <input type="text" class="sms-code-input" maxlength="1" required>
+                        <input type="text" class="sms-code-input" maxlength="1" required>
+                        <input type="text" class="sms-code-input" maxlength="1" required>
+                        <input type="text" class="sms-code-input" maxlength="1" required>
+                    </div>
+                    
+                    <div class="sms-confirm-actions">
+                        <button class="btn sms-confirm-btn" id="confirmSmsBtn">Подтвердить</button>
+                        <a href="#" class="sms-resend-link" id="smsResendLink">Отправить код повторно</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Элементы DOM
+            const authPopup = document.getElementById('authPopup');
+            const patientForm = document.getElementById('patientForm');
+            const clinicForm = document.getElementById('clinicForm');
+            const forgotPasswordForm = document.getElementById('forgotPasswordForm');
+            const callConfirmation = document.getElementById('callConfirmation');
+            const smsConfirmation = document.getElementById('smsConfirmation');
+            const confirmBtn = document.getElementById('confirmBtn');
+            const smsBtn = document.getElementById('smsBtn');
+            const loginClinicBtn = document.getElementById('loginClinicBtn');
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+            const backToLoginLink = document.getElementById('backToLoginLink');
+            const requestPasswordBtn = document.getElementById('requestPasswordBtn');
+            const confirmSmsBtn = document.getElementById('confirmSmsBtn');
+            const smsResendLink = document.getElementById('smsResendLink');
+            const tabs = document.querySelectorAll('.auth-tab');
+            const phoneInput = document.getElementById('phoneInput');
+            const clinicEmail = document.getElementById('clinicEmail');
+            const clinicPassword = document.getElementById('clinicPassword');
+            const forgotPasswordEmail = document.getElementById('forgotPasswordEmail');
+            const smsCodeInputs = document.querySelectorAll('#smsConfirmation .sms-code-input');
+            const confirmationPhoneNumber = document.getElementById('confirmationPhoneNumber');
+            const smsConfirmationPhone = document.getElementById('smsConfirmationPhone');
+            const agreementCheck = document.getElementById('agreementCheck');
+            const forgotPasswordSuccess = document.getElementById('forgotPasswordSuccess');
+            const resendPasswordEmail = document.getElementById('resendPasswordEmail');
+            const patientCaptcha = document.getElementById('patientCaptcha');
+            const clinicCaptcha = document.getElementById('clinicCaptcha');
+            const forgotPasswordCaptcha = document.getElementById('forgotPasswordCaptcha');
+
+            // Состояние
+            let currentTab = 'patient';
+            let resendTimeout = null;
+            let resendSeconds = 60;
+            let patientCaptchaToken = null;
+            let clinicCaptchaToken = null;
+            let forgotPasswordCaptchaToken = null;
+
+            // Инициализация
+            initPhoneMask();
+            initTabs();
+            initPatientForm();
+            initClinicForm();
+            initForgotPassword();
+            initSmsConfirmation();
+            initCaptcha();
+            
+            // Открываем попап
+            openPopup();
+
+            // Функции инициализации
+            function initPhoneMask() {
+                phoneInput.addEventListener('input', function(e) {
+                    let value = this.value.replace(/\D/g, '');
+                    let formattedValue = '';
+                    
+                    if (value.length > 0) {
+                        formattedValue = '(' + value.substring(0, 3);
+                    }
+                    if (value.length > 3) {
+                        formattedValue += ') ' + value.substring(3, 6);
+                    }
+                    if (value.length > 6) {
+                        formattedValue += '-' + value.substring(6, 8);
+                    }
+                    if (value.length > 8) {
+                        formattedValue += '-' + value.substring(8, 10);
+                    }
+                    
+                    this.value = formattedValue;
+                    validatePhone();
+                });
+            }
+
+            function initTabs() {
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', function() {
+                        // Переключение активного таба
+                        tabs.forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                        currentTab = this.dataset.tab;
+                        
+                        // Переключение форм
+                        if (currentTab === 'patient') {
+                            patientForm.classList.add('active');
+                            clinicForm.classList.remove('active');
+                            forgotPasswordForm.classList.remove('active');
+                        } else {
+                            patientForm.classList.remove('active');
+                            clinicForm.classList.add('active');
+                            forgotPasswordForm.classList.remove('active');
+                        }
+                        
+                        // Сброс подтверждения
+                        resetConfirmation();
+                    });
+                });
+            }
+
+            function initPatientForm() {
+                // Подтверждение по звонку
+                confirmBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (!validatePatientForm()) return;
+                    
+                    // Проверка капчи
+                    if (!patientCaptchaToken) {
+                        showError('Пройдите проверку reCAPTCHA', patientForm);
+                        return;
+                    }
+                    
+                    // Показываем номер для звонка
+                    confirmationPhoneNumber.textContent = '+7 ' + phoneInput.value;
+                    patientForm.classList.remove('active');
+                    callConfirmation.classList.add('active');
+                    
+                    // Эмуляция звонка (в реальном коде - AJAX запрос)
+                    console.log('Инициируем звонок на номер:', phoneInput.value);
+                    console.log('reCAPTCHA token:', patientCaptchaToken);
+                });
+                
+                // Подтверждение по SMS
+                smsBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (!validatePatientForm()) return;
+                    
+                    // Проверка капчи
+                    if (!patientCaptchaToken) {
+                        showError('Пройдите проверку reCAPTCHA', patientForm);
+                        return;
+                    }
+                    
+                    patientForm.classList.remove('active');
+                    smsConfirmation.classList.add('active');
+                    smsConfirmationPhone.textContent = '+7 ' + phoneInput.value;
+                    
+                    // Эмуляция отправки SMS
+                    console.log('Отправляем SMS на номер:', phoneInput.value);
+                    console.log('reCAPTCHA token:', patientCaptchaToken);
+                    startResendTimer();
+                });
+                
+                // Валидация согласия
+                agreementCheck.addEventListener('change', function() {
+                    if (this.checked) {
+                        this.classList.remove('invalid');
+                        clearError(this);
+                    }
+                });
+            }
+
+            function initClinicForm() {
+                // Валидация email
+                clinicEmail.addEventListener('blur', validateEmail);
+                
+                // Валидация пароля
+                clinicPassword.addEventListener('input', validatePassword);
+                
+                // Вход для клиники
+                loginClinicBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    if (!validateClinicForm()) return;
+                    
+                    // Проверка капчи
+                    if (!clinicCaptchaToken) {
+                        showError('Пройдите проверку reCAPTCHA', clinicForm);
+                        return;
+                    }
+                    
+                    console.log('Вход для клиники:', {
+                        email: clinicEmail.value,
+                        password: clinicPassword.value
+                    });
+                    console.log('reCAPTCHA token:', clinicCaptchaToken);
+                });
+            }
+
+            function initForgotPassword() {
+                // Открытие формы восстановления
+                forgotPasswordLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    clinicForm.classList.remove('active');
+                    forgotPasswordForm.classList.add('active');
+                    forgotPasswordSuccess.style.display = 'none';
+                });
+                
+                // Возврат к форме входа
+                backToLoginLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    forgotPasswordForm.classList.remove('active');
+                    forgotPasswordSuccess.style.display = 'none';
+                    
+                    // Показываем соответствующую форму в зависимости от активного таба
+                    if (currentTab === 'patient') {
+                        patientForm.classList.add('active');
+                    } else {
+                        clinicForm.classList.add('active');
+                    }
+                });
+                
+                // Запрос пароля
+                requestPasswordBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const email = forgotPasswordEmail.value;
+                    
+                    if (!validateEmail(email)) {
+                        showError('Введите корректный email', forgotPasswordForm);
+                        return;
+                    }
+                    
+                    // Проверка капчи
+                    if (!forgotPasswordCaptchaToken) {
+                        showError('Пройдите проверку reCAPTCHA', forgotPasswordForm);
+                        return;
+                    }
+                    
+                    // Отправка запроса (заглушка)
+                    console.log('Запрос на восстановление пароля для:', email);
+                    console.log('reCAPTCHA token:', forgotPasswordCaptchaToken);
+                    
+                    // Показываем сообщение об успехе
+                    forgotPasswordSuccess.style.display = 'block';
+                    forgotPasswordEmail.disabled = true;
+                    requestPasswordBtn.disabled = true;
+                });
+                
+                // Повторная отправка письма
+                resendPasswordEmail.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    console.log('Повторная отправка письма для:', forgotPasswordEmail.value);
+                    alert('Письмо отправлено повторно');
+                });
+            }
+
+            function initSmsConfirmation() {
+                // Подтверждение SMS кода
+                confirmSmsBtn.addEventListener('click', function() {
+                    let allFilled = true;
+                    
+                    smsCodeInputs.forEach(input => {
+                        if (!input.value) {
+                            input.classList.add('invalid');
+                            allFilled = false;
+                        } else {
+                            input.classList.remove('invalid');
+                        }
+                    });
+                    
+                    if (allFilled) {
+                        alert('Номер успешно подтвержден!');
+                        // В реальном приложении здесь будет AJAX запрос
+                    } else {
+                        showError('Заполните все цифры кода', smsConfirmation);
+                    }
+                });
+                
+                // Повторная отправка SMS
+                smsResendLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (resendTimeout !== null) return;
+                    
+                    console.log('Отправляем код повторно на:', phoneInput.value);
+                    startResendTimer();
+                });
+                
+                // Автопереход между полями кода
+                smsCodeInputs.forEach((input, index, inputs) => {
+                    input.addEventListener('input', function() {
+                        this.value = this.value.replace(/\D/g, '');
+                        
+                        if (this.value.length === 1 && index < inputs.length - 1) {
+                            inputs[index + 1].focus();
+                        }
+                    });
+                    
+                    // Обработка вставки кода
+                    input.addEventListener('paste', function(e) {
+                        const pasteData = e.clipboardData.getData('text');
+                        if (/^\d{4}$/.test(pasteData)) {
+                            e.preventDefault();
+                            inputs.forEach((input, i) => {
+                                input.value = pasteData[i] || '';
+                            });
+                            inputs[3].focus();
+                        }
+                    });
+                });
+            }
+
+            function initCaptcha() {
+                // Инициализация reCAPTCHA для пациента
+                if (patientCaptcha) {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('6LcZY4crAAAAAJqSWM---RW83Yk9N0gFos5pWOTM', {action: 'patient_login'}).then(function(token) {
+                            verifyCaptcha(token, 'patient_login').then(result => {
+                                if (result.success) {
+                                    patientCaptchaToken = token;
+                                    console.log('reCAPTCHA verified for patient:', token);
+                                } else {
+                                    console.error('reCAPTCHA verification failed:', result.error);
+                                }
+                            });
+                        });
+                    });
+                }
+                
+                // Инициализация reCAPTCHA для клиники
+                if (clinicCaptcha) {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('6LcZY4crAAAAAJqSWM---RW83Yk9N0gFos5pWOTM', {action: 'clinic_login'}).then(function(token) {
+                            verifyCaptcha(token, 'clinic_login').then(result => {
+                                if (result.success) {
+                                    clinicCaptchaToken = token;
+                                    console.log('reCAPTCHA verified for clinic:', token);
+                                } else {
+                                    console.error('reCAPTCHA verification failed:', result.error);
+                                }
+                            });
+                        });
+                    });
+                }
+                
+                // Инициализация reCAPTCHA для восстановления пароля
+                if (forgotPasswordCaptcha) {
+                    grecaptcha.ready(function() {
+                        grecaptcha.execute('6LcZY4crAAAAAJqSWM---RW83Yk9N0gFos5pWOTM', {action: 'forgot_password'}).then(function(token) {
+                            verifyCaptcha(token, 'forgot_password').then(result => {
+                                if (result.success) {
+                                    forgotPasswordCaptchaToken = token;
+                                    console.log('reCAPTCHA verified for forgot password:', token);
+                                } else {
+                                    console.error('reCAPTCHA verification failed:', result.error);
+                                }
+                            });
+                        });
+                    });
+                }
+            }
+
+            // Функция для проверки капчи на сервере
+            function verifyCaptcha(token, action) {
+                return fetch('captcha-verify.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                    },
+                    body: new URLSearchParams({
+                        token: token,
+                        action: action
+                    })
+                })
+                .then(response => response.json())
+                .catch(error => {
+                    console.error('Error verifying captcha:', error);
+                    return {success: false, error: 'Network error'};
+                });
+            }
+
+            function openPopup() {
+                setTimeout(() => {
+                    authPopup.classList.add('open');
+                }, 300);
+            }
+
+            // Валидационные функции
+            function validatePhone() {
+                const phoneDigits = phoneInput.value.replace(/\D/g, '');
+                const isValid = phoneDigits.length === 10;
+                
+                if (phoneInput.value && !isValid) {
+                    phoneInput.classList.add('invalid');
+                    return false;
+                }
+                
+                phoneInput.classList.remove('invalid');
+                return isValid;
+            }
+
+            function validatePatientForm() {
+                let isValid = true;
+                
+                // Проверка телефона
+                if (!validatePhone()) {
+                    showError('Введите корректный номер телефона', patientForm);
+                    isValid = false;
+                }
+                
+                // Проверка согласия
+                if (!agreementCheck.checked) {
+                    agreementCheck.classList.add('invalid');
+                    showError('Необходимо согласие с условиями', patientForm);
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const isValid = emailRegex.test(email);
+                
+                if (email && !isValid) {
+                    return false;
+                }
+                
+                return isValid;
+            }
+
+            function validatePassword() {
+                const isValid = clinicPassword.value.length >= 6;
+                
+                if (clinicPassword.value && !isValid) {
+                    clinicPassword.classList.add('invalid');
+                    return false;
+                }
+                
+                clinicPassword.classList.remove('invalid');
+                return isValid;
+            }
+
+            function validateClinicForm() {
+                let isValid = true;
+                
+                // Проверка email
+                if (!validateEmail(clinicEmail.value)) {
+                    clinicEmail.classList.add('invalid');
+                    showError('Введите корректный email', clinicForm);
+                    isValid = false;
+                }
+                
+                // Проверка пароля
+                if (!validatePassword()) {
+                    if (isValid) showError('Пароль должен содержать минимум 6 символов', clinicForm);
+                    isValid = false;
+                }
+                
+                return isValid;
+            }
+
+            // Вспомогательные функции
+            function showError(message, container) {
+                // Удаляем старые ошибки
+                clearError(container);
+                
+                // Создаем элемент ошибки
+                const errorEl = document.createElement('div');
+                errorEl.className = 'error-message';
+                errorEl.textContent = message;
+                
+                // Вставляем после последнего .form-group
+                const lastFormGroup = container.querySelector('.form-group:last-child') || 
+                                      container.querySelector('.checkbox-group');
+                if (lastFormGroup) {
+                    lastFormGroup.insertAdjacentElement('afterend', errorEl);
+                }
+                
+                // Автоудаление через 5 сек
+                setTimeout(() => {
+                    if (errorEl.parentNode) {
+                        errorEl.remove();
+                    }
+                }, 5000);
+            }
+
+            function clearError(container) {
+                const existingError = container.querySelector ? 
+                    container.querySelector('.error-message') : 
+                    container.parentNode.querySelector('.error-message');
+                
+                if (existingError) {
+                    existingError.remove();
+                }
+            }
+
+            function resetConfirmation() {
+                callConfirmation.classList.remove('active');
+                smsConfirmation.classList.remove('active');
+                
+                // Сброс таймера
+                if (resendTimeout) {
+                    clearTimeout(resendTimeout);
+                    resendTimeout = null;
+                }
+                resendSeconds = 60;
+                updateResendButton();
+            }
+
+            function startResendTimer() {
+                resendSeconds = 60;
+                updateResendButton();
+                
+                resendTimeout = setInterval(() => {
+                    resendSeconds--;
+                    updateResendButton();
+                    
+                    if (resendSeconds <= 0) {
+                        clearInterval(resendTimeout);
+                        resendTimeout = null;
+                    }
+                }, 1000);
+            }
+
+            function updateResendButton() {
+                if (resendSeconds > 0) {
+                    smsResendLink.textContent = `Отправить повторно (${resendSeconds} сек)`;
+                    smsResendLink.style.pointerEvents = 'none';
+                    smsResendLink.style.opacity = '0.7';
+                } else {
+                    smsResendLink.textContent = 'Отправить код повторно';
+                    smsResendLink.style.pointerEvents = 'auto';
+                    smsResendLink.style.opacity = '1';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

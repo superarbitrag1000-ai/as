@@ -1,0 +1,66 @@
+    at App
+printWarning @ chunk-RPCDYKBN.js?v=d51b55c1:521
+error @ chunk-RPCDYKBN.js?v=d51b55c1:505
+findDOMNode @ chunk-RPCDYKBN.js?v=d51b55c1:21379
+InputElement2._this.getInputDOMNode @ react-input-mask.js?v=d51b55c1:523
+componentDidMount @ react-input-mask.js?v=d51b55c1:821
+commitLayoutEffectOnFiber @ chunk-RPCDYKBN.js?v=d51b55c1:17030
+commitLayoutMountEffects_complete @ chunk-RPCDYKBN.js?v=d51b55c1:17980
+commitLayoutEffects_begin @ chunk-RPCDYKBN.js?v=d51b55c1:17969
+commitLayoutEffects @ chunk-RPCDYKBN.js?v=d51b55c1:17920
+commitRootImpl @ chunk-RPCDYKBN.js?v=d51b55c1:19353
+commitRoot @ chunk-RPCDYKBN.js?v=d51b55c1:19277
+performSyncWorkOnRoot @ chunk-RPCDYKBN.js?v=d51b55c1:18895
+flushSyncCallbacks @ chunk-RPCDYKBN.js?v=d51b55c1:9119
+(anonymous) @ chunk-RPCDYKBN.js?v=d51b55c1:18627
+setTimeout
+scheduleFn @ @tanstack_react-query.js?v=d51b55c1:555
+flush @ @tanstack_react-query.js?v=d51b55c1:569
+batch @ @tanstack_react-query.js?v=d51b55c1:587
+dispatch_fn @ @tanstack_react-query.js?v=d51b55c1:996
+setData @ @tanstack_react-query.js?v=d51b55c1:696
+onSuccess @ @tanstack_react-query.js?v=d51b55c1:897
+resolve @ @tanstack_react-query.js?v=d51b55c1:456
+Promise.then
+run @ @tanstack_react-query.js?v=d51b55c1:498
+start @ @tanstack_react-query.js?v=d51b55c1:536
+fetch @ @tanstack_react-query.js?v=d51b55c1:926
+executeFetch_fn @ @tanstack_react-query.js?v=d51b55c1:2211
+onSubscribe @ @tanstack_react-query.js?v=d51b55c1:1898
+subscribe @ @tanstack_react-query.js?v=d51b55c1:24
+(anonymous) @ @tanstack_react-query.js?v=d51b55c1:3022
+subscribeToStore @ chunk-RPCDYKBN.js?v=d51b55c1:11984
+commitHookEffectListMount @ chunk-RPCDYKBN.js?v=d51b55c1:16915
+commitPassiveMountOnFiber @ chunk-RPCDYKBN.js?v=d51b55c1:18156
+commitPassiveMountEffects_complete @ chunk-RPCDYKBN.js?v=d51b55c1:18129
+commitPassiveMountEffects_begin @ chunk-RPCDYKBN.js?v=d51b55c1:18119
+commitPassiveMountEffects @ chunk-RPCDYKBN.js?v=d51b55c1:18109
+flushPassiveEffectsImpl @ chunk-RPCDYKBN.js?v=d51b55c1:19490
+flushPassiveEffects @ chunk-RPCDYKBN.js?v=d51b55c1:19447
+performSyncWorkOnRoot @ chunk-RPCDYKBN.js?v=d51b55c1:18868
+flushSyncCallbacks @ chunk-RPCDYKBN.js?v=d51b55c1:9119
+commitRootImpl @ chunk-RPCDYKBN.js?v=d51b55c1:19432
+commitRoot @ chunk-RPCDYKBN.js?v=d51b55c1:19277
+finishConcurrentRender @ chunk-RPCDYKBN.js?v=d51b55c1:18805
+performConcurrentWorkOnRoot @ chunk-RPCDYKBN.js?v=d51b55c1:18718
+workLoop @ chunk-RPCDYKBN.js?v=d51b55c1:197
+flushWork @ chunk-RPCDYKBN.js?v=d51b55c1:176
+performWorkUntilDeadline @ chunk-RPCDYKBN.js?v=d51b55c1:384
+super-admin-clinic-edit.tsx:151 🚀 Form submitted with data: {name: 'Силиконый', legalName: 'Силикон', inn: '402845858398', ogrn: '9289598548488', description: 'СиликонСиликонСиликонСиликонСиликонСиликон', …}
+super-admin-clinic-edit.tsx:160 📝 Adding field: name = Силиконый
+super-admin-clinic-edit.tsx:160 📝 Adding field: legalName = Силикон
+super-admin-clinic-edit.tsx:160 📝 Adding field: inn = 402845858398
+super-admin-clinic-edit.tsx:160 📝 Adding field: ogrn = 9289598548488
+super-admin-clinic-edit.tsx:160 📝 Adding field: description = СиликонСиликонСиликонСиликонСиликонСиликон
+super-admin-clinic-edit.tsx:160 📝 Adding field: address = Краснодар, ул. Бабушкина 73, д 118
+super-admin-clinic-edit.tsx:160 📝 Adding field: phone = +7 (964) 146-68-40
+super-admin-clinic-edit.tsx:160 📝 Adding field: phoneExtra = +7 (999) 220-28-22
+super-admin-clinic-edit.tsx:160 📝 Adding field: email = m@rogachev.com
+super-admin-clinic-edit.tsx:160 📝 Adding field: website = https://victor.ru
+super-admin-clinic-edit.tsx:160 📝 Adding field: workingHours = Пн-пт 09:22:00
+super-admin-clinic-edit.tsx:160 📝 Adding field: profile = plastic-surgery
+super-admin-clinic-edit.tsx:160 📝 Adding field: whatsapp = https://victor.ru
+super-admin-clinic-edit.tsx:160 📝 Adding field: telegram = https://victor.ru
+super-admin-clinic-edit.tsx:160 📝 Adding field: youtube = https://victor.ru
+super-admin-clinic-edit.tsx:160 📝 Adding field: vk = https://victor.ru
+super-admin-clinic-edit.tsx:191 📤 Sending form data to server...

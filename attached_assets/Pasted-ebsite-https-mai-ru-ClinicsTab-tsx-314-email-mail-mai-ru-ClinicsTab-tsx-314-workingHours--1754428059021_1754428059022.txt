@@ -1,0 +1,21 @@
+ebsite: https://mai.ru
+ClinicsTab.tsx:314   email: mail@mai.ru
+ClinicsTab.tsx:314   workingHours: Пн-Пт: 08:00-16:00
+ClinicsTab.tsx:314   workingHoursStructured: {"friday":{"isOpen":true,"openTime":"08:00","closeTime":"16:00"},"monday":{"isOpen":true,"openTime":"08:00","closeTime":"16:00"},"sunday":{"isOpen":false,"openTime":"","closeTime":""},"tuesday":{"isOpen":true,"openTime":"08:00","closeTime":"16:00"},"saturday":{"isOpen":false,"openTime":"","closeTime":""},"template":"custom","thursday":{"isOpen":true,"openTime":"08:00","closeTime":"16:00"},"wednesday":{"isOpen":true,"openTime":"08:00","closeTime":"16:00"}}
+ClinicsTab.tsx:314   profile: plastic-surgery
+ClinicsTab.tsx:314   description: Клиника пластической хирургии "Люди" создана людьми для людей.
+
+Мы следуем принципу "не навреди" и стремимся каждый день делать качество наших услуг лучше и профессиональнее. Для этого мы вкладываем и приумножаем весь опыт, полученный за более чем 20 летний стаж работы и обучения в лучших клиниках страны и за рубежом.
+ClinicsTab.tsx:317 🚀 Submitting form with files: {hasLogo: false, photosCount: 0}
+ClinicsTab.tsx:160 📡 Making PUT request to /api/clinics/edb86ef7-3054-41ff-bf9a-b0620617b480
+WorkingHoursEditor.tsx:218 WorkingHoursEditor загружен, value: Пн-Пт: 08:00-16:00
+ClinicsTab.tsx:167 📡 Response status: 200
+ClinicsTab.tsx:176 📡 Response data: {id: 'edb86ef7-3054-41ff-bf9a-b0620617b480', name: 'Люди', legalName: 'Люди', inn: null, ogrn: '7777777777', …}
+ClinicsTab.tsx:94 🔍 Загружаем лицензии для клиник (ClinicsTab): ['edb86ef7-3054-41ff-bf9a-b0620617b480']
+ClinicsTab.tsx:107 📄 Полный ответ для клиники edb86ef7-3054-41ff-bf9a-b0620617b480: {success: true, clinic: {…}, licenses: Array(1)}
+ClinicsTab.tsx:110 📄 Извлеченные лицензии для клиники edb86ef7-3054-41ff-bf9a-b0620617b480: [{…}]
+ClinicsTab.tsx:127 📋 Итоговая карта лицензий (ClinicsTab): {edb86ef7-3054-41ff-bf9a-b0620617b480: Array(1)}
+ClinicsTab.tsx:94 🔍 Загружаем лицензии для клиник (ClinicsTab): ['edb86ef7-3054-41ff-bf9a-b0620617b480']
+ClinicsTab.tsx:107 📄 Полный ответ для клиники edb86ef7-3054-41ff-bf9a-b0620617b480: {success: true, clinic: {…}, licenses: Array(1)}
+ClinicsTab.tsx:110 📄 Извлеченные лицензии для клиники edb86ef7-3054-41ff-bf9a-b0620617b480: [{…}]
+ClinicsTab.tsx:127 📋 Итоговая карта лицензий (ClinicsTab): {edb86ef7-3054-41ff-bf9a-b0620617b480: Array(1)}

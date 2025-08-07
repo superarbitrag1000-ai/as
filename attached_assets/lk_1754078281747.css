@@ -1,0 +1,3501 @@
+:root {
+            --primary-color: #00ae9e;
+            --secondary-color: #fcbc33;
+            --corporate-color: #00ae9e;
+            --corporate-light: rgba(0, 174, 158, 0.1);
+            --text-color: #333;
+            --light-gray: #f5f5f5;
+            --border-color: #ddd;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Commissioner', sans-serif;
+ 
+        }
+
+        body {
+            padding-top: 80px;
+            background-color: #f8f9fa;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    background-color: #01af9e;
+    color: white;
+}
+
+.select2-container--default .select2-selection--multiple .select2-selection__clear {
+    color: #01af9e;
+}
+
+        /* Шапка */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            font-size: 14px;
+        }
+
+        .btn-primary:hover {
+            background-color: #008c7e;
+        }
+
+        /* Основной контейнер личного кабинета */
+        .personal-account {
+            display: flex;
+            min-height: calc(100vh - 80px);
+            max-width: 1140px;
+            margin: 0 auto;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Боковое меню */
+        .sidebar {
+            width: 280px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-item {
+            margin-bottom: 5px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-link i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .logout-link {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        /* Основное содержимое */
+        .account-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .content-header {
+            margin-bottom: 30px;
+        }
+
+        .content-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 10px;
+        }
+
+        .content-description {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .content-tab {
+            display: none;
+        }
+
+        .content-tab.active {
+            display: block;
+        }
+
+        /* Секция "Общее" */
+        .completeness-section {
+            background-color: var(--corporate-light);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .completeness-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .completeness-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .completeness-status {
+            margin-left: auto;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .completeness-description {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .completeness-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .completeness-item {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .completeness-item.completed::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: var(--primary-color);
+        }
+
+        .completeness-item-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .completeness-item-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        /* Профиль администратора */
+        .profile-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 40px;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            color:#333;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .save-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .save-btn:hover {
+            background-color: #008c7e;
+        }
+
+        /* Профиль клиники - список клиник */
+        .clinics-list {
+            margin-bottom: 30px;
+        }
+
+        .add-clinic-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .add-clinic-btn:hover {
+            background-color: #008c7e;
+        }
+
+        .clinic-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .clinic-name {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* Стили для скрытых клиник */
+.hidden-clinic {
+    opacity: 0.7;
+    background-color: #f9f9f9;
+}
+
+.hidden-clinic .clinic-name {
+    color: #999 !important;
+}
+
+        .clinic-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .edit-btn {
+            background-color: rgba(0, 174, 158, 0.1);
+            color: var(--primary-color);
+        }
+
+        .deactivate-btn {
+            background-color: rgba(252, 188, 51, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .delete-btn {
+            background-color: rgba(255, 0, 0, 0.1);
+            color: #ff0000;
+        }
+
+        /* Форма добавления/редактирования клиники */
+        .clinic-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-full-row {
+            grid-column: 1 / -1;
+        }
+
+        .social-inputs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        /* Стили для вкладки врачи */
+        .clinics-selector-container {
+            margin-bottom: 25px;
+            overflow-x: auto;
+        }
+
+        .clinics-selector-horizontal {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            padding-bottom: 15px;
+        }
+
+        .clinic-option-horizontal {
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .clinic-option-horizontal:hover {
+            background-color: var(--light-gray);
+        }
+
+        .clinic-option-horizontal.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .clinic-address {
+            font-size: 13px;
+            color: #ffffff;
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid var(--primary-color);
+            display: none;
+        }
+
+        .clinic-option-horizontal.active .clinic-address {
+            display: inline;
+        }
+
+        .add-doctor-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-doctor-btn:hover {
+            background-color: #008c7e;
+        }
+
+        .doctors-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 15px;
+        }
+
+        .doctor-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .doctor-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+        }
+
+        .doctor-info {
+            flex: 1;
+        }
+
+        .doctor-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .doctor-experience {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .doctor-reviews {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .doctor-reviews i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+
+        .doctor-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .doctor-actions .action-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .doctor-actions .edit-btn {
+            background-color: rgba(0, 174, 158, 0.1);
+            color: var(--primary-color);
+        }
+
+        .doctor-actions .edit-btn:hover {
+            background-color: rgba(0, 174, 158, 0.2);
+        }
+
+        .doctor-actions .hide-btn {
+            background-color: rgba(252, 188, 51, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .doctor-actions .hide-btn:hover {
+            background-color: rgba(252, 188, 51, 0.2);
+        }
+
+        .doctor-actions .delete-btn {
+            background-color: rgba(255, 0, 0, 0.1);
+            color: #ff0000;
+        }
+
+        .doctor-actions .delete-btn:hover {
+            background-color: rgba(255, 0, 0, 0.2);
+        }
+
+        /* Форма добавления/редактирования врача */
+        .doctor-form {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-header-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .doctor-form .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .doctor-form .form-full-row {
+            grid-column: 1 / -1;
+        }
+
+        .doctor-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .doctor-form .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .doctor-form .form-control {
+            
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .doctor-form .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .select2-container {
+            width: 100% !important;
+        }
+
+        .select2-selection {
+            height: auto !important;
+            min-height: 42px !important;
+            padding: 5px 10px !important;
+            border: 1px solid var(--border-color) !important;
+        }
+
+        .select2-selection--multiple {
+            min-height: 42px !important;
+        }
+
+        .select2-selection__choice {
+            background-color: var(--corporate-light) !important;
+            border-color: var(--primary-color) !important;
+            color: var(--primary-color) !important;
+        }
+
+        .select2-selection__choice__remove {
+            color: var(--primary-color) !important;
+            margin-right: 5px !important;
+        }
+
+        .remove-item {
+            color: #01af9e;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 18px;
+            align-self: center;
+        }
+
+        .add-item-btn {
+            background-color: var(--corporate-light);
+            color: var(--primary-color);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .add-item-btn:hover {
+            background-color: rgba(0, 174, 158, 0.2);
+        }
+
+        /* Стили для блоков опыта работы и образования */
+        .experience-item, .education-item {
+            background-color: #f8f8f8;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .experience-item::before, .education-item::before {
+            content: '';
+            position: absolute;
+            left: 0px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .experience-item-header, .education-item-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+}
+
+.input-group {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.remove-item {
+    cursor: pointer;
+    color: #01af9e;
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+
+
+.experience-item-title, .education-item-title,
+.experience-item-period, .education-item-year {
+    flex: 1;
+    min-width: 120px;
+}
+
+        .experience-item-position, .education-item-specialty {
+            padding-left: 15px;
+            color: #555;
+            margin-bottom: 5px;
+            background: white;
+            border: 1px solid #d6d6d6;
+            padding: 5px;
+            width: 100%;
+        }
+
+        .education-item-description {
+            padding-left: 15px;
+            color: #666;
+            font-size: 13px;
+            font-style: italic;
+            background: white;
+            border: 1px solid #d6d6d6;
+            padding: 5px;
+            width: 100%;
+        }
+
+        /* Мобильная адаптация */
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+        gap: 5px;
+        width: 100%;
+    }
+    
+    .experience-item-title, .education-item-title,
+    .experience-item-period, .education-item-year {
+        width: 100%;
+    }
+    
+    .experience-item-header, .education-item-header {
+        flex-wrap: wrap;
+    }
+    
+    .remove-item {
+        order: 2;
+        margin-left: auto;
+        margin-top: -25px; /* Поднимаем крестик выше */
+        position: relative;
+        z-index: 1;
+    }
+}
+
+        /* Стили для загрузки фото врача */
+        .photo-upload-container {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .photo-upload-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .photo-upload-btn:hover {
+            background-color: #008c7e;
+        }
+
+        .photo-preview-container {
+            margin-top: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        #photo-preview {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .remove-photo {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .photo-upload-hint {
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Стили для загрузки логотипа и фото */
+        .logo-upload-container, .photos-upload-container {
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo-upload-btn, .photos-upload-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .logo-upload-btn:hover, .photos-upload-btn:hover {
+            background-color: #008c7e;
+        }
+
+        .logo-preview-container {
+            margin-top: 15px;
+        }
+
+        .logo-preview-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        #logo-preview {
+            max-width: 150px;
+            max-height: 150px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .photos-preview-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .photo-preview-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .photo-preview {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .remove-logo, .remove-photo {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .logo-upload-hint, .photos-upload-hint {
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        /* Модальное окно подтверждения */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .modal-btn-cancel {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+
+        .modal-btn-confirm {
+            background-color: #ff0000;
+            color: white;
+            border: none;
+        }
+
+        /* Подвал */
+        .site-footer {
+            background-color: #01af9e;
+            color: white;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .footer-top {
+            padding: 60px 0 40px;
+        }
+
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+            justify-content: space-between;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .logo-column {
+            flex: 1.5;
+        }
+
+        .footer-logo {
+            height: 30px;
+            width: auto;
+            filter: brightness(0.9);
+        }
+
+        .footer-heading {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-menu-heading {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .footer-button {
+            background: linear-gradient(135deg, #009988 0%, #008d7f 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .footer-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+        }
+
+        .footer-menu-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .footer-menu-list li {
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            padding: 30px 0;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        .footer-copyright {
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            font-size: 13px;
+            text-decoration: none !important;
+            pointer-events: none !important;
+        }
+
+        .footer-copyright p {
+            color: inherit !important;
+            text-decoration: none !important;
+            pointer-events: none !important;
+        }
+
+        /* Адаптация */
+        @media (max-width: 992px) {
+            .personal-account {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 15px 0;
+            }
+            
+            .sidebar-menu {
+                display: flex;
+                overflow-x: auto;
+                padding: 0 15px;
+            }
+            
+            .sidebar-item {
+                margin-bottom: 0;
+                margin-right: 10px;
+                white-space: nowrap;
+            }
+            
+            .logout-link {
+                margin-top: 0;
+                border-top: none;
+                padding-top: 0;
+                margin-left: auto;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-inputs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .doctors-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .account-content {
+                padding: 20px 15px;
+            }
+            
+            .content-title {
+                font-size: 20px;
+            }
+            
+            .completeness-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .clinics-selector-horizontal {
+                flex-wrap: wrap;
+            }
+            
+            .doctor-card {
+                flex-direction: column;
+            }
+            
+            .doctor-photo {
+                width: 100%;
+                height: auto;
+                max-height: 200px;
+            }
+            
+            .doctor-actions {
+                flex-direction: row;
+                margin-top: 15px;
+            }
+
+            .doctor-form .form-row {
+grid-template-columns: repeat(1, 1fr);
+        }
+
+
+
+        }
+
+
+
+               /* Стили для вкладки услуг */
+        .services-container {
+            margin-bottom: 30px;
+        }
+        
+    .advantages-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+        margin-top: 20px;
+    }
+    
+    .advantage-item {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        background-color: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 1px solid var(--border-color);
+    }
+    
+    .advantage-item:hover {
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .advantage-item.active {
+        background-color: var(--corporate-light);
+        border: 1px solid var(--primary-color);
+    }
+    
+.advantage-checkbox {
+    margin-right: 10px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.advantage-item.active .advantage-checkbox {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.advantage-item.active .advantage-checkbox::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 12px;
+    color: white;
+}
+    
+    .advantage-name {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .advantage-name i {
+        color: var(--primary-color);
+    }
+        
+        .service-type-selector {
+            margin-bottom: 20px;
+        }
+        
+        .service-type-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top:20px;
+        }
+        
+        .service-type-btn {
+            padding: 10px 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .service-type-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .category-selector {
+            margin-bottom: 20px;
+        }
+        
+        .category-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+        
+        .category-btn {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            color:#333;
+        }
+        
+        .category-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .service-subcategory {
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .service-subcategory.active {
+            display: block;
+        }
+        
+        .subcategory-select {
+            width: 100%;
+            height:40px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            border-color: #00ae9e;
+            margin-bottom: 15px;
+            margin-top:20px;
+            color:#333;
+            background-color: white;
+        }
+        
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            margin-top:20px;
+        }
+        
+        .services-table th, 
+        .services-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .services-table th {
+            background-color: var(--light-gray);
+            font-weight: 600;
+        }
+        
+        .services-table tr:hover {
+            background-color: rgba(0, 174, 158, 0.05);
+        }
+        
+        .price-input {
+            width: 120px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .price-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .consultation-doctors {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .consultation-doctor {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .doctor-photo-small {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .doctor-info-small {
+            flex: 1;
+        }
+        
+       .doctor-name-small {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .doctor-specialty-small {
+            color: var(--primary-color);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        .doctor-price {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .save-prices-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+        
+        .save-prices-btn:hover {
+            background-color: #008c7e;
+        }
+
+        .hidden-doctor {
+    opacity: 0.7;
+    background-color: #f9f9f9;
+}
+
+.hidden-doctor .doctor-name {
+    color: #999 !important;
+}
+
+    .service-code {
+        display: none; /* По умолчанию скрываем дублирующий код */
+    }
+
+        @media (max-width: 480px) {
+            .doctor-name-small {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size:14px;
+        }
+
+}
+
+   @media (max-width: 768px) {
+        .services-table {
+            display: block;
+            overflow-x: auto;
+        }
+        
+        .services-table th, 
+        .services-table td {
+            padding: 8px 10px;
+            font-size: 14px;
+        }
+        
+        .services-table td:nth-child(2) {
+            display: flex;
+            flex-direction: column;
+            white-space: normal;
+        }
+        
+        .service-code {
+            display: block;
+            order: -1;
+            margin-bottom: 5px;
+            color: #00ae9e;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+                        .code-column {
+            display: none; /* Скрываем первый столбец с кодом */
+        }
+        
+        .price-input {
+            width: 90px;
+            padding: 6px 8px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .services-table th, 
+        .services-table td {
+            padding: 6px 8px;
+            font-size: 13px;
+        }
+        
+        .services-table td:nth-child(2) {
+            min-width: 150px;
+        }
+        
+        .service-code {
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+
+        
+        .price-input {
+            width: 90px;
+        }
+    }
+
+        /* Стили для вкладки акции */
+.promotions-list {
+    display: grid;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.promotion-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.promotion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.promotion-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.promotion-dates {
+    color: #666;
+    font-size: 14px;
+}
+
+.promotion-description {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.promotion-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.promotion-actions .action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.promotion-actions .edit-btn {
+    background-color: rgba(0, 174, 158, 0.1);
+    color: var(--primary-color);
+}
+
+.promotion-actions .edit-btn:hover {
+    background-color: rgba(0, 174, 158, 0.2);
+}
+
+.promotion-actions .hide-btn {
+    background-color: rgba(252, 188, 51, 0.1);
+    color: var(--secondary-color);
+}
+
+.promotion-actions .hide-btn:hover {
+    background-color: rgba(252, 188, 51, 0.2);
+}
+
+.promotion-actions .hide-btn.active {
+    background-color: rgba(252, 188, 51, 0.3);
+}
+
+.promotion-actions .delete-btn {
+    background-color: rgba(255, 0, 0, 0.1);
+    color: #ff0000;
+}
+
+.promotion-actions .delete-btn:hover {
+    background-color: rgba(255, 0, 0, 0.2);
+}
+
+/* Стили для скрытых акций */
+.hidden-promotion {
+    opacity: 0.7;
+    background-color: #f9f9f9;
+}
+
+.hidden-promotion .promotion-title {
+    color: #999 !important;
+}
+
+/* Стили для вкладки акции */
+.promotions-list {
+    display: grid;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.promotion-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.promotion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.promotion-title {
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--primary-color);
+    flex: 1;
+}
+
+.promotion-dates {
+    color: #666;
+    font-size: 14px;
+    margin-left: 15px;
+    white-space: nowrap;
+}
+
+.promotion-description {
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.promotion-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.promotion-actions .action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.promotion-actions .edit-btn {
+    background-color: rgba(0, 174, 158, 0.1);
+    color: var(--primary-color);
+}
+
+.promotion-actions .edit-btn:hover {
+    background-color: rgba(0, 174, 158, 0.2);
+}
+
+.promotion-actions .hide-btn {
+    background-color: rgba(252, 188, 51, 0.1);
+    color: var(--secondary-color);
+}
+
+.promotion-actions .hide-btn:hover {
+    background-color: rgba(252, 188, 51, 0.2);
+}
+
+.promotion-actions .hide-btn.active {
+    background-color: rgba(252, 188, 51, 0.3);
+}
+
+.promotion-actions .delete-btn {
+    background-color: rgba(255, 0, 0, 0.1);
+    color: #ff0000;
+}
+
+.promotion-actions .delete-btn:hover {
+    background-color: rgba(255, 0, 0, 0.2);
+}
+
+.no-promotions {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 16px;
+}
+
+
+/* Стили для вкладки отзывы */
+/* Иконка для имени специалиста */
+.review-target::before {
+    font-family: 'Font Awesome 6 Free';
+    content: "\f007"; /* user */
+    margin-right: 5px;
+}
+
+/* Иконка для специальностей */
+.review-specialties::before {
+    font-family: 'Font Awesome 6 Free';
+    content: "\f0a1"; /* lightbulb */
+    margin-right: 5px;
+}
+
+/* Базовый стиль для типа отзыва */
+.review-meta .review-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+/* Стиль для отзывов о специалистах */
+.review-meta .review-type[data-type="doctor"] {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border: 1px solid #bbdefb;
+}
+
+/* Стиль для отзывов о клинике */
+.review-meta .review-type[data-type="clinic"] {
+    background-color: #e8f5e9;
+    color: #388e3c;
+    border: 1px solid #c8e6c9;
+}
+
+/* Добавляем иконки через псевдоэлемент */
+.review-meta .review-type[data-type="doctor"]::before {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    content: "\f0f0"; /* Иконка user-md */
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+.review-meta .review-type[data-type="clinic"]::before {
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    content: "\f0f8"; /* Иконка hospital */
+    margin-right: 6px;
+    font-size: 12px;
+}
+
+/* Стили для вкладки отзывы */
+.reviews-filters {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: white;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.review-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+.review-card.moderation {
+    border-left: 4px solid var(--secondary-color);
+}
+
+.review-card.rejected {
+    border-left: 4px solid #ff6b6b;
+    opacity: 0.7;
+}
+
+.review-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.author-name {
+    font-weight: 500;
+}
+
+.verified-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.moderation-badge {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.rejected-badge {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.review-rating {
+    color: var(--secondary-color);
+    font-size: 16px;
+}
+
+.review-date {
+    margin-left: auto;
+    color: #666;
+    font-size: 14px;
+}
+
+.review-content {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.review-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.review-type {
+    font-style: italic;
+}
+
+.review-target {
+    font-weight: 500;
+}
+
+.review-specialties {
+    color: var(--primary-color);
+}
+
+.admin-response {
+    background-color: var(--corporate-light);
+    border-radius: 6px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.response-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.response-author {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.response-date {
+    color: #666;
+}
+
+.response-content {
+    line-height: 1.5;
+}
+
+.response-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.response-btn:hover {
+    background-color: #008c7e;
+}
+
+.response-form {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    display: none;
+}
+
+.response-form.active {
+    display: block;
+}
+
+.response-textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    min-height: 100px;
+    margin-bottom: 10px;
+    resize: vertical;
+}
+
+.response-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.response-submit-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.response-submit-btn:hover {
+    background-color: #008c7e;
+}
+
+.response-cancel-btn {
+    background-color: #f5f5f5;
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.moderation-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.moderation-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.approve-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.reject-btn {
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+}
+
+.rejection-reason {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #fff5f5;
+    border-radius: 4px;
+    color: #666;
+    font-size: 14px;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+    font-size: 16px;
+}
+
+.edit-response-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.edit-response-btn:hover {
+    background-color: #008c7e;
+}
+
+.response-update-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.response-update-btn:hover {
+    background-color: #008c7e;
+}
+
+/* Адаптация */
+@media (max-width: 768px) {
+    .reviews-filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .review-date {
+        margin-left: 0;
+    }
+}
+
+
+  /* Стили для вкладки клиенты/записи */
+    .appointments-filters {
+        background-color: white;
+        border-radius: 8px;
+        padding: 15px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+    }
+    
+    .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        align-items: flex-end;
+    }
+    
+    .filter-group {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .filter-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #555;
+    }
+    
+    .filter-select {
+        width: 100%;
+        height: 40px;
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        background-color: white;
+        color:#333;
+    }
+    
+    .datepicker {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+    }
+    
+    .filter-reset-btn {
+        background-color: #f5f5f5;
+        border: 1px solid var(--border-color);
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+        color: #333;
+    }
+    
+    .filter-reset-btn:hover {
+        background-color: #eaeaea;
+    }
+    
+    .appointments-table-container {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        overflow-x: auto;
+    }
+    
+    .appointments-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .appointments-table th,
+    .appointments-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .appointments-table th {
+        background-color: var(--light-gray);
+        font-weight: 600;
+    }
+    
+    .appointments-table tr:hover {
+        background-color: rgba(0, 174, 158, 0.05);
+    }
+    
+    .doctor-with-photo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .doctor-photo-small {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 1px solid var(--border-color);
+    }
+    
+    .status-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    
+    .status-badge.confirmed {
+        background-color: #e6f7ee;
+        color: #0d9d58;
+    }
+    
+    .status-badge.pending {
+        background-color: #fff8e6;
+        color: #ff9800;
+    }
+    
+    .status-badge.canceled {
+        background-color: #ffebee;
+        color: #f44336;
+    }
+    
+    .status-badge.completed {
+        background-color: #e8f5e9;
+        color: #4caf50;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 5px;
+    }
+    
+    .action-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        border: none;
+        background-color: transparent;
+    }
+    
+    .action-btn.edit-btn {
+        color: var(--primary-color);
+    }
+    
+    .action-btn.edit-btn:hover {
+        background-color: rgba(0, 174, 158, 0.1);
+    }
+    
+    .action-btn.confirm-btn {
+        color: #4caf50;
+    }
+    
+    .action-btn.confirm-btn:hover {
+        background-color: rgba(76, 175, 80, 0.1);
+    }
+    
+    .action-btn.cancel-btn {
+        color: #f44336;
+    }
+    
+    .action-btn.cancel-btn:hover {
+        background-color: rgba(244, 67, 54, 0.1);
+    }
+
+    .action-btn.complete-btn {
+    color: #4CAF50;
+    background-color: rgba(76, 175, 80, 0.1);
+}
+
+.action-btn.complete-btn:hover {
+    background-color: rgba(76, 175, 80, 0.2);
+}
+    
+    /* Стили для блока Telegram */
+    .telegram-notification-section {
+        background-color: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: var(--shadow);
+    }
+    
+    .telegram-integration {
+        margin-top: 15px;
+        padding: 15px;
+        background-color: var(--corporate-light);
+        border-radius: 8px;
+    }
+    
+    .telegram-connect-btn {
+        background-color: #0088cc;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    
+    .telegram-connect-btn:hover {
+        background-color: #0077b3;
+    }
+    
+    .telegram-disconnect-btn {
+        background-color: #f5f5f5;
+        border: 1px solid var(--border-color);
+        padding: 8px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+    
+    .telegram-disconnect-btn:hover {
+        background-color: #eaeaea;
+    }
+
+    
+    
+    @media (max-width: 768px) {
+        .filter-row {
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-group {
+            width: 100%;
+        }
+        
+        .appointments-table th,
+        .appointments-table td {
+            padding: 8px;
+            font-size: 14px;
+        }
+
+          .email-display {
+        gap: 6px;
+    }
+    
+    .email-text {
+        width: 100%; /* Переносит текст "Email для уведомлений" на отдельную строку */
+    }
+    
+    .email-value {
+        min-width: calc(100% - 100px); /* Оставляет место для кнопки */
+    }
+    
+    .change-email-btn {
+        padding: 6px 10px; /* Уменьшаем кнопку */
+        font-size: 14px;
+    }
+    }
+
+        /* Дополнительные стили */
+    .status-select {
+        padding: 5px 8px;
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+        background-color: white;
+        cursor: pointer;
+        min-width: 180px;
+    }
+    
+    .status-select option[value="confirmed"] {
+        background-color: #e6f7ee;
+        color: #0d9d58;
+    }
+    
+    .status-select option[value="pending"] {
+        background-color: #fff8e6;
+        color: #ff9800;
+    }
+    
+    .status-select option[value="canceled"] {
+        background-color: #ffebee;
+        color: #f44336;
+    }
+    
+    .status-select option[value="completed"] {
+        background-color: #e8f5e9;
+        color: #4caf50;
+    }
+    
+    .email-notification {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+            overflow: hidden; /* Предотвращает выезжание элементов за границы */
+
+    }
+
+    .email-display {
+    display: flex;
+    flex-wrap: wrap; /* Позволяет элементам переноситься на новую строку */
+    align-items: center;
+    gap: 8px;
+}
+
+.email-value {
+    flex: 1;
+    min-width: 0; /* Важно! Позволяет тексту сжиматься */
+    word-break: break-all; /* Переносит длинные email */
+}
+
+    
+    .email-display, .email-edit {
+        display: flex;
+         flex-wrap: wrap; /* Позволяет элементам переноситься на новую строку */
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .change-email-btn, .save-email-btn, .cancel-email-btn {
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .change-email-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+    }
+    
+    .save-email-btn {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+    }
+    
+    .cancel-email-btn {
+        background-color: #f5f5f5;
+        border: 1px solid var(--border-color);
+    }
+    
+    #new-email-input {
+        flex: 1;
+        max-width: 300px;
+    }
+
+         /* Новые стили для модального окна редактирования записи */
+.edit-appointment-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    display: none; /* Это должно быть только один раз */
+  
+}
+
+.edit-appointment-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease;
+    position: relative; /* Добавлено для корректного позиционирования */
+    
+}
+
+        .edit-appointment-row {
+            margin-bottom: 15px;
+        }
+
+        .edit-appointment-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .edit-appointment-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .edit-appointment-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .edit-appointment-btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .edit-appointment-save {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .edit-appointment-cancel {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+
+        /* Стили для диапазона дат */
+        .date-range-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .date-range-separator {
+            font-weight: bold;
+        }
+
+        /* Иконки статусов */
+        .status-icon {
+            margin-right: 5px;
+        }
+
+        .status-badge.confirmed .status-icon {
+            color: #0d9d58;
+        }
+
+        .status-badge.pending .status-icon {
+            color: #ff9800;
+        }
+
+        .status-badge.canceled .status-icon {
+            color: #f44336;
+        }
+
+        .status-badge.completed .status-icon {
+            color: #4caf50;
+        }   /* Дополнительные стили для модального окна редактирования записи */
+
+
+
+
+        .edit-appointment-row {
+            margin-bottom: 15px;
+        }
+
+        .edit-appointment-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .edit-appointment-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .edit-appointment-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .edit-appointment-btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .edit-appointment-save {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .edit-appointment-cancel {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+        }
+
+        /* Стили для диапазона дат */
+        .date-range-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .date-range-separator {
+            font-weight: bold;
+        }
+
+        /* Иконки статусов */
+        .status-icon {
+            margin-right: 5px;
+        }
+
+        .status-badge.confirmed .status-icon {
+            color: #0d9d58;
+        }
+
+        .status-badge.pending .status-icon {
+            color: #ff9800;
+        }
+
+        .status-badge.canceled .status-icon {
+            color: #f44336;
+        }
+
+        .status-badge.completed .status-icon {
+            color: #4caf50;
+        }
+        
+        /* Анимация изменения статуса */
+        @keyframes statusChange {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .status-changed {
+            animation: statusChange 0.5s ease;
+        }
+        
+        /* Стили для заблокированных записей */
+        .appointments-table tr.disabled-row {
+            opacity: 0.7;
+            background-color: #f9f9f9;
+        }
+        
+        .appointments-table tr.disabled-row .action-btn.edit-btn {
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        
+        /* Стили для формы изменения email */
+        .email-edit-form {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+        
+        .email-edit-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .email-edit-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .notification-success {
+    background-color: #e6f7ee;
+    color: #0d9d58;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 4px solid #0d9d58;
+    animation: fadeIn 0.3s ease;
+}
+
+.notification-error {
+    background-color: #ffebee;
+    color: #f44336;
+    padding: 12px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 4px solid #f44336;
+    animation: fadeIn 0.3s ease;
+}
+
+.notification-success i {
+    color: #0d9d58;
+}
+
+.notification-error i {
+    color: #f44336;
+}
+        
+        /* Стили для Telegram блока */
+        .telegram-connected-info {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e6f7ee;
+            border-radius: 4px;
+            display: none;
+        }
+
+    
+    
+    /* Анимация изменения статуса */
+    @keyframes statusChange {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+    
+    .status-changed {
+        animation: statusChange 0.5s ease;
+    }
+
+    * Стили для datepicker */
+.ui-datepicker {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    font-family: 'Commissioner', sans-serif;
+}
+
+.ui-datepicker-header {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 3px 3px 0 0;
+    padding: 5px 0;
+}
+
+.ui-datepicker-title {
+    text-align: center;
+    font-weight: 600;
+}
+
+.ui-datepicker-prev, .ui-datepicker-next {
+    cursor: pointer;
+    position: absolute;
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    color: white;
+}
+
+.ui-datepicker-prev {
+    left: 10px;
+}
+
+.ui-datepicker-next {
+    right: 10px;
+}
+
+.ui-datepicker-calendar {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.ui-datepicker-calendar th {
+    padding: 5px;
+    color: #666;
+    font-weight: 500;
+}
+
+.ui-datepicker-calendar td {
+    padding: 3px;
+    text-align: center;
+}
+
+.ui-datepicker-calendar td a {
+    display: block;
+    padding: 5px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 3px;
+}
+
+.ui-datepicker-calendar td a:hover {
+    background: var(--corporate-light);
+}
+
+.ui-datepicker-calendar .ui-state-active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.ui-datepicker-calendar .ui-state-disabled span {
+    color: #ccc;
+}
+
+.ui-datepicker-buttonpane {
+    margin-top: 10px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+.ui-datepicker-buttonpane button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.ui-datepicker-buttonpane button:hover {
+    background: #008c7e;
+}
+
+
+/* Стили для кнопки "Назад" в формах */
+.form-header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.back-form-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.back-form-btn:hover {
+    background-color: rgba(0, 174, 158, 0.1);
+}
+
+.back-form-btn i {
+    font-size: 12px;
+}
+
+
+
+
+    /* Стили для вкладки тарифов */
+    .current-tariff-section {
+        margin-bottom: 30px;
+    }
+    
+    .current-tariff-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 174, 158, 0.1);
+        border: 2px solid var(--primary-color);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-top:20px;
+    }
+    
+    .tariff-badge {
+        background-color: var(--primary-color);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 14px;
+        align-self: flex-start;
+    }
+    
+    .tariff-info {
+        flex: 1;
+        min-width: 200px;
+    }
+    
+    .tariff-name {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .tariff-price {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+    }
+    
+    .tariff-period {
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .tariff-features {
+        flex: 2;
+        min-width: 260px;
+    }
+    
+    .tariff-features .feature {
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .tariff-features .feature i {
+        color: var(--primary-color);
+        margin-right: 10px;
+        width: 16px;
+        text-align: center;
+    }
+    
+    /* Стили для выбора тарифов */
+    .tariffs-period-selector {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+    }
+    
+    .period-option {
+        padding: 10px 20px;
+        border: 1px solid var(--border-color);
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 14px;
+    }
+    
+    .period-option:hover {
+        border-color: var(--primary-color);
+    }
+    
+    .period-option.active {
+        background-color: var(--primary-color);
+        color: white;
+        border-color: var(--primary-color);
+    }
+    
+    .tariffs-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+    
+    .tariff-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 25px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .tariff-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 174, 158, 0.15);
+    }
+    
+    .tariff-card.popular {
+        border: 2px solid var(--primary-color);
+    }
+    
+    .popular-badge {
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        background-color: var(--secondary-color);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+    
+    .tariff-header {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    
+    .tariff-title {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--text-color);
+    }
+    
+    .tariff-price {
+        margin-bottom: 10px;
+    }
+    
+    .monthly-price {
+        display: block;
+        font-size: 14px;
+        color: #666;
+        text-decoration: line-through;
+    }
+    
+    .period-price {
+        display: block;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-color);
+    }
+    
+    .tariff-description {
+        color: #666;
+        font-size: 14px;
+    }
+    
+    .select-tariff-btn {
+        margin-top: auto;
+        padding: 12px;
+        border-radius: 5px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        width: 100%;
+    }
+    
+    .select-tariff-btn:hover {
+        background-color: #008c7e;
+    }
+    
+    .tariff-card.popular .select-tariff-btn {
+        background-color: var(--secondary-color);
+    }
+    
+    .tariff-card.popular .select-tariff-btn:hover {
+        background-color: #e0a91a;
+    }
+    
+    /* Стили для модулей */
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top:20px;
+    }
+    
+    .module-card {
+        background-color: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .module-header {
+        margin-bottom: 15px;
+    }
+    
+    .module-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .module-price {
+        color: var(--primary-color);
+        font-weight: 600;
+    }
+    
+    .add-module-btn {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 5px;
+        background-color: white;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        width: 100%;
+    }
+    
+    .add-module-btn:hover {
+        background-color: var(--corporate-light);
+    }
+    
+    /* Модальное окно оплаты */
+    .payment-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        display: none;
+    }
+    
+    .payment-content {
+        background-color: white;
+        border-radius: 10px;
+        padding: 30px;
+        max-width: 600px;
+        width: 100%;
+        position: relative;
+    }
+    
+    .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #666;
+    }
+    
+    .payment-summary {
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 25px;
+    }
+    
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+    
+    .summary-item.total {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #ddd;
+        font-weight: 600;
+        font-size: 18px;
+    }
+    
+    .payment-methods {
+        margin-bottom: 25px;
+    }
+    
+    .payment-methods h4 {
+        margin-bottom: 15px;
+    }
+    
+    .method-option {
+        padding: 12px 15px;
+        border: 1px solid var(--border-color);
+        border-radius: 5px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .method-option:hover {
+        border-color: var(--primary-color);
+    }
+    
+    .method-option.active {
+        border-color: var(--primary-color);
+        background-color: var(--corporate-light);
+    }
+    
+    .card-payment-form,
+    .sbp-payment-form,
+    .invoice-payment-form {
+        margin-bottom: 20px;
+    }
+    
+    .form-row {
+        display: flex;
+        gap: 15px;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+        flex: 1;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+    }
+    
+    .pay-now-btn,
+    .open-bank-app-btn,
+    .request-invoice-btn {
+        padding: 12px;
+        border-radius: 5px;
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        width: 100%;
+    }
+    
+    .pay-now-btn:hover,
+    .open-bank-app-btn:hover,
+    .request-invoice-btn:hover {
+        background-color: #008c7e;
+    }
+    
+    .payment-terms {
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .test-period-info {
+        background-color: var(--corporate-light);
+        padding: 10px 15px;
+        border-radius: 5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+    }
+    
+    .test-period-info i {
+        color: var(--primary-color);
+    }
+    
+    .qr-code-placeholder {
+        width: 200px;
+        height: 200px;
+        margin: 20px auto;
+        background-color: #f5f5f5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #666;
+    }
+    
+    @media (max-width: 768px) {
+        .tariffs-grid {
+            grid-template-columns: 1fr;
+        }
+
+        
+        
+        .modules-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .payment-content {
+            padding: 20px;
+            margin: 20px;
+        }
+        
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+    }
+
+@media (max-width: 480px) {
+    /* Тарифы - адаптация для очень маленьких экранов */
+    .tariffs-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .tariff-card {
+        min-width: 0;
+        padding: 15px;
+    }
+    
+    .tariff-header {
+        margin-bottom: 15px;
+    }
+
+            .tariff-features .feature {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .select-tariff-btn {
+            padding: 8px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    
+    .tariff-title {
+        font-size: 18px;
+    }
+    
+    .period-price {
+        font-size: 20px;
+    }
+    
+    .monthly-price {
+        font-size: 13px;
+    }
+    
+  
+    
+    /* Для экранов уже 370px делаем еще более компактно */
+    @media (max-width: 370px) {
+        .tariff-card {
+            padding: 12px;
+            margin-top: 8px;
+        }
+        
+        .tariff-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .tariff-description {
+            font-size: 12px;
+        }
+        
+        .tariff-features .feature {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .select-tariff-btn {
+            padding: 8px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+    }
+}
+
+
+    /* СТАТИСТИКА Стили для вкладки  */
+.stats-filters {
+    background-color: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.stats-overview {
+    margin-bottom: 30px;
+}
+
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.stat-change {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.stat-change.positive {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
+}
+
+.stat-change.negative {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+}
+
+.stat-change.neutral {
+    background-color: rgba(158, 158, 158, 0.1);
+    color: #9e9e9e;
+}
+
+.stats-charts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+@media (min-width: 992px) {
+    .stats-charts {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.chart-container {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.chart-placeholder {
+    height: 300px;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    margin-top: 15px;
+}
+
+.popular-services, .popular-doctors {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.services-list {
+    margin-top: 15px;
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.service-item:last-child {
+    border-bottom: none;
+}
+
+.service-name {
+    font-weight: 500;
+}
+
+.service-stats {
+    text-align: right;
+}
+
+.service-stats .stat-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.service-stats .stat-label {
+    font-size: 12px;
+    color: #999;
+    display: block;
+}
+
+.doctor-stat-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+    gap: 15px;
+}
+
+.doctor-stat-item:last-child {
+    border-bottom: none;
+}
+
+.doctor-stats {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+}
+
+.doctor-stats .stat-item {
+    text-align: center;
+}
+
+.doctor-stats .stat-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    display: block;
+}
+
+.doctor-stats .stat-label {
+    font-size: 12px;
+    color: #999;
+}
+
+
+

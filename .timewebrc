@@ -1,0 +1,9 @@
+{
+  "build": {
+    "command": "npm install && npm run build",
+    "outputDir": "dist"
+  },
+  "start": {
+    "command": "npm start"
+  }
+}

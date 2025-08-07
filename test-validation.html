@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест валидации файлов</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <h2>Тест валидации пропорций изображений</h2>
+    
+    <h3>Логотип клиники (требует 1:1, мин. 200x200px)</h3>
+    <input type="file" id="logoInput" accept="image/*">
+    <div id="logoResult"></div>
+    
+    <h3>Фото клиники (требует мин. 640x480px)</h3>
+    <input type="file" id="photoInput" accept="image/*">
+    <div id="photoResult"></div>
+
+    <script>
+        // Упрощенная функция получения размеров изображения
+        function getImageDimensions(file) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                const url = URL.createObjectURL(file);
+                
+                img.onload = () => {
+                    URL.revokeObjectURL(url);
+                    resolve({ width: img.width, height: img.height });
+                };
+                
+                img.onerror = () => {
+                    URL.revokeObjectURL(url);
+                    reject(new Error('Не удалось загрузить изображение'));
+                };
+                
+                img.src = url;
+            });
+        }
+
+        // Валидация логотипа
+        document.getElementById('logoInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            const resultDiv = document.getElementById('logoResult');
+            
+            if (!file) return;
+            
+            try {
+                const dimensions = await getImageDimensions(file);
+                const aspectRatio = dimensions.width / dimensions.height;
+                
+                let message = `Размер: ${dimensions.width}×${dimensions.height}px<br>`;
+                message += `Соотношение: ${aspectRatio.toFixed(3)}:1<br>`;
+                
+                // Проверка минимальных размеров
+                if (dimensions.width < 200 || dimensions.height < 200) {
+                    message += `<span style="color: red;">❌ Слишком маленький размер. Минимум: 200×200px</span><br>`;
+                }
+                
+                // Проверка соотношения сторон (1:1 ± 5%)
+                if (Math.abs(aspectRatio - 1.0) > 0.05) {
+                    message += `<span style="color: red;">❌ Неквадратное изображение. Требуется соотношение 1:1</span><br>`;
+                } else {
+                    message += `<span style="color: green;">✅ Квадратное соотношение сторон</span><br>`;
+                }
+                
+                if (dimensions.width >= 200 && dimensions.height >= 200 && Math.abs(aspectRatio - 1.0) <= 0.05) {
+                    message += `<span style="color: green;"><strong>✅ ЛОГОТИП ПРИНЯТ</strong></span>`;
+                } else {
+                    message += `<span style="color: red;"><strong>❌ ЛОГОТИП ОТКЛОНЕН</strong></span>`;
+                }
+                
+                resultDiv.innerHTML = message;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<span style="color: red;">Ошибка: ${error.message}</span>`;
+            }
+        });
+
+        // Валидация фото клиники
+        document.getElementById('photoInput').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            const resultDiv = document.getElementById('photoResult');
+            
+            if (!file) return;
+            
+            try {
+                const dimensions = await getImageDimensions(file);
+                
+                let message = `Размер: ${dimensions.width}×${dimensions.height}px<br>`;
+                
+                // Проверка минимальных размеров
+                if (dimensions.width < 640) {
+                    message += `<span style="color: red;">❌ Слишком узкое. Минимальная ширина: 640px</span><br>`;
+                }
+                
+                if (dimensions.height < 480) {
+                    message += `<span style="color: red;">❌ Слишком низкое. Минимальная высота: 480px</span><br>`;
+                }
+                
+                if (dimensions.width >= 640 && dimensions.height >= 480) {
+                    message += `<span style="color: green;"><strong>✅ ФОТО КЛИНИКИ ПРИНЯТО</strong></span>`;
+                } else {
+                    message += `<span style="color: red;"><strong>❌ ФОТО КЛИНИКИ ОТКЛОНЕНО</strong></span>`;
+                }
+                
+                resultDiv.innerHTML = message;
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<span style="color: red;">Ошибка: ${error.message}</span>`;
+            }
+        });
+    </script>
+</body>
+</html>

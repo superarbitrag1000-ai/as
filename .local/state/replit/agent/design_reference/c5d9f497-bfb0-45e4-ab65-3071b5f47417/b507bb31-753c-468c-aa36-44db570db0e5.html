@@ -1,0 +1,1348 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRICEDOC - Личный кабинет администратора</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ae9e',
+                        'primary-dark': '#008c7e',
+                        'primary-light': 'rgba(0, 174, 158, 0.1)',
+                        secondary: '#fcbc33',
+                        corporate: '#00ae9e',
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- @COMPONENT: Header [Fixed header with logo and user actions] -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-sm z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <img class="h-8 w-auto" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=60" alt="PRICEDOC Logo" data-mock="true">
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- City Selector -->
+                    <div class="relative">
+                        <button class="flex items-center text-sm text-gray-700 hover:text-gray-900">
+                            <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                            <span data-bind="user.city">Москва</span>
+                            <i class="fas fa-chevron-down ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- User Menu -->
+                    <div class="relative">
+                        <button class="flex items-center space-x-3 text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                            <!-- Profile image with object-fit cover for non-square images -->
+                            <img class="h-8 w-8 rounded-full object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="User avatar" data-mock="true">
+                            <span class="hidden md:block text-gray-700" data-bind="user.name">Иван Иванов</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Logout Button -->
+                    <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200" data-event="click:handleLogout">
+                        Выйти
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="flex min-h-screen pt-16">
+        <!-- @COMPONENT: Sidebar [Navigation sidebar with menu items] -->
+        <aside class="w-64 bg-slate-800 text-white fixed inset-y-0 left-0 pt-16 overflow-y-auto">
+            <nav class="mt-5 px-2">
+                <div class="space-y-1">
+                    <!-- @STATE: activeTab:string = 'general' -->
+                    <a href="#" class="sidebar-link active" data-tab="general">
+                        <i class="fas fa-home w-5 h-5 mr-3"></i>
+                        Общее
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="admin-profile">
+                        <i class="fas fa-user-tie w-5 h-5 mr-3"></i>
+                        Профиль администратора
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="clinic-profile">
+                        <i class="fas fa-hospital w-5 h-5 mr-3"></i>
+                        Профиль клиники
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="services">
+                        <i class="fas fa-list-alt w-5 h-5 mr-3"></i>
+                        Услуги / Цены
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="doctors">
+                        <i class="fas fa-user-md w-5 h-5 mr-3"></i>
+                        Врачи
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="promotions">
+                        <i class="fas fa-percentage w-5 h-5 mr-3"></i>
+                        Акции
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="appointments">
+                        <i class="fas fa-users w-5 h-5 mr-3"></i>
+                        Клиенты / Записи
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="reviews">
+                        <i class="fas fa-star w-5 h-5 mr-3"></i>
+                        Отзывы
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="tariffs">
+                        <i class="fas fa-credit-card w-5 h-5 mr-3"></i>
+                        Тарифы
+                    </a>
+                    <a href="#" class="sidebar-link" data-tab="statistics">
+                        <i class="fas fa-chart-line w-5 h-5 mr-3"></i>
+                        Статистика
+                    </a>
+                </div>
+                
+                <div class="mt-8 pt-8 border-t border-slate-700">
+                    <a href="#" class="sidebar-link text-red-400 hover:text-red-300" data-event="click:handleLogout">
+                        <i class="fas fa-sign-out-alt w-5 h-5 mr-3"></i>
+                        Выйти из кабинета
+                    </a>
+                </div>
+            </nav>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- Main Content Area -->
+        <main class="flex-1 ml-64 p-6 min-h-screen">
+            <!-- @COMPONENT: GeneralTab [Overview dashboard with profile completion] -->
+            <div id="general-tab" class="tab-content active">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Общая информация</h1>
+                    <p class="text-gray-600">Основные данные и статистика вашего профиля</p>
+                </div>
+
+                <!-- Profile Completion Section -->
+                <div class="bg-primary-light rounded-xl p-6 mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold text-gray-900">Заполненность профиля</h2>
+                        <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium" data-bind="profile.completeness">75%</span>
+                    </div>
+                    <p class="text-gray-600 mb-6">Чем полнее заполнен профиль, тем больше клиентов смогут найти вас.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- @MAP: completionItems.map(item => ( -->
+                        <div class="bg-white rounded-lg p-4 shadow-sm relative">
+                            <div class="absolute top-3 right-3">
+                                <i class="fas fa-check text-primary" data-mock="true"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2" data-mock="true">Основная информация</h3>
+                            <p class="text-gray-600 text-sm mb-4" data-mock="true">Название, контакты, описание</p>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-3 py-2 rounded text-sm font-medium transition-colors">
+                                Редактировать
+                            </button>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm relative">
+                            <div class="absolute top-3 right-3">
+                                <i class="fas fa-check text-primary" data-mock="true"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2" data-mock="true">Услуги и цены</h3>
+                            <p class="text-gray-600 text-sm mb-4" data-mock="true">Список предоставляемых услуг</p>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-3 py-2 rounded text-sm font-medium transition-colors">
+                                Добавить
+                            </button>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm relative">
+                            <h3 class="font-semibold text-gray-900 mb-2" data-mock="true">Фотографии</h3>
+                            <p class="text-gray-600 text-sm mb-4" data-mock="true">Фото клиники и интерьера</p>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-3 py-2 rounded text-sm font-medium transition-colors">
+                                Добавить
+                            </button>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4 shadow-sm relative">
+                            <h3 class="font-semibold text-gray-900 mb-2" data-mock="true">Врачи</h3>
+                            <p class="text-gray-600 text-sm mb-4" data-mock="true">Информация о специалистах</p>
+                            <button class="bg-primary hover:bg-primary-dark text-white px-3 py-2 rounded text-sm font-medium transition-colors">
+                                Добавить
+                            </button>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-hospital text-blue-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Клиники</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.clinicsCount">3</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-user-md text-green-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Врачи</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.doctorsCount">12</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-yellow-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Отзывы</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.reviewsCount">45</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: GeneralTab -->
+
+            <!-- @COMPONENT: AdminProfileTab [Administrator profile management] -->
+            <div id="admin-profile-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Профиль администратора</h1>
+                    <p class="text-gray-600">Личные данные администратора клиники</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <form class="space-y-6" data-implementation="Should validate and submit admin profile data">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">ФИО</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                                       value="Иванов Иван Иванович" data-bind="admin.fullName">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Должность</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                                       value="Администратор" data-bind="admin.position">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Телефон</label>
+                                <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                                       value="+7 (123) 456-78-90" data-bind="admin.phone">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                                       value="admin@example.com" data-bind="admin.email">
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-md font-medium transition-colors duration-200" data-event="click:saveAdminProfile">
+                                Сохранить изменения
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: AdminProfileTab -->
+
+            <!-- @COMPONENT: ClinicProfileTab [Clinic management interface] -->
+            <div id="clinic-profile-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Профиль клиники</h1>
+                    <p class="text-gray-600">Управление профилями ваших клиник</p>
+                </div>
+
+                <div class="mb-6">
+                    <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center" data-event="click:addClinic">
+                        <i class="fas fa-plus mr-2"></i>
+                        Добавить клинику
+                    </button>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- @MAP: clinics.map(clinic => ( -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 flex items-center justify-between" data-mock="true">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900" data-bind="clinic.name">Клиника "ЛЮДИ"</h3>
+                            <p class="text-gray-600" data-bind="clinic.address">ул. Пушкина, д. 10</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" title="Редактировать" data-event="click:editClinic">
+                                <i class="fas fa-pencil-alt text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center hover:bg-yellow-500 hover:text-white transition-colors" title="Скрыть/Показать" data-event="click:toggleClinicVisibility">
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors" title="Удалить" data-event="click:deleteClinic">
+                                <i class="fas fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6 flex items-center justify-between" data-mock="true">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900" data-bind="clinic.name">Estetic Clinic</h3>
+                            <p class="text-gray-600" data-bind="clinic.address">ул. Ленина, д. 25</p>
+                        </div>
+                        <div class="flex space-x-2">
+                            <button class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" title="Редактировать" data-event="click:editClinic">
+                                <i class="fas fa-pencil-alt text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center hover:bg-yellow-500 hover:text-white transition-colors" title="Скрыть/Показать" data-event="click:toggleClinicVisibility">
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                            <button class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors" title="Удалить" data-event="click:deleteClinic">
+                                <i class="fas fa-trash text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ClinicProfileTab -->
+
+            <!-- @COMPONENT: DoctorsTab [Doctor management with detailed profiles] -->
+            <div id="doctors-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Врачи</h1>
+                    <p class="text-gray-600">Управление профилями врачей в ваших клиниках</p>
+                </div>
+
+                <!-- Clinic Selector -->
+                <div class="mb-6">
+                    <div class="flex space-x-2 overflow-x-auto pb-2">
+                        <button class="clinic-filter-btn active" data-clinic-id="all">
+                            Все клиники
+                        </button>
+                        <button class="clinic-filter-btn" data-clinic-id="1" data-mock="true">
+                            Клиника "ЛЮДИ"
+                            <span class="clinic-address">ул. Пушкина, д. 10</span>
+                        </button>
+                        <button class="clinic-filter-btn" data-clinic-id="2" data-mock="true">
+                            Estetic Clinic
+                            <span class="clinic-address">ул. Ленина, д. 25</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center" data-event="click:addDoctor">
+                        <i class="fas fa-plus mr-2"></i>
+                        Добавить врача
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- @MAP: doctors.map(doctor => ( -->
+                    <!-- Modern doctor card with profile picture and detailed information -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow duration-200" data-mock="true">
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0">
+                                <!-- Professional medical photo with object-fit cover -->
+                                <img class="w-20 h-20 rounded-lg object-cover" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Doctor photo" data-mock="true">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900" data-bind="doctor.fullName">Демченко Владимир Александрович</h3>
+                                        <p class="text-primary font-medium" data-bind="doctor.specialties">Хирург, Пластический хирург</p>
+                                        <p class="text-sm text-gray-600 mt-1" data-bind="doctor.experience">Стаж 26 лет, Врач высшей категории</p>
+                                        <div class="flex items-center mt-2">
+                                            <div class="flex text-yellow-400">
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                            </div>
+                                            <span class="ml-2 text-sm text-gray-600" data-bind="doctor.reviewsCount">12 отзывов</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex space-x-1">
+                                        <button class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" title="Редактировать" data-event="click:editDoctor">
+                                            <i class="fas fa-pencil-alt text-sm"></i>
+                                        </button>
+                                        <button class="w-8 h-8 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center hover:bg-yellow-500 hover:text-white transition-colors" title="Скрыть/Показать" data-event="click:toggleDoctorVisibility">
+                                            <i class="fas fa-eye text-sm"></i>
+                                        </button>
+                                        <button class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors" title="Удалить" data-event="click:deleteDoctor">
+                                            <i class="fas fa-trash text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-3 flex items-center text-sm text-gray-600">
+                                    <span class="font-medium">Консультация: </span>
+                                    <span class="ml-1" data-bind="doctor.consultationPrice">5000 ₽</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-md transition-shadow duration-200" data-mock="true">
+                        <div class="flex space-x-4">
+                            <div class="flex-shrink-0">
+                                <!-- Professional medical photo with object-fit cover -->
+                                <img class="w-20 h-20 rounded-lg object-cover" src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Doctor photo" data-mock="true">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-start justify-between">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-gray-900" data-bind="doctor.fullName">Головач Виталий Анатольевич</h3>
+                                        <p class="text-primary font-medium" data-bind="doctor.specialties">Терапевт, Кардиолог</p>
+                                        <p class="text-sm text-gray-600 mt-1" data-bind="doctor.experience">Стаж 41 год</p>
+                                        <div class="flex items-center mt-2">
+                                            <div class="flex text-yellow-400">
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="fas fa-star text-sm"></i>
+                                                <i class="far fa-star text-sm"></i>
+                                            </div>
+                                            <span class="ml-2 text-sm text-gray-600" data-bind="doctor.reviewsCount">3 отзыва</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex space-x-1">
+                                        <button class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" title="Редактировать" data-event="click:editDoctor">
+                                            <i class="fas fa-pencil-alt text-sm"></i>
+                                        </button>
+                                        <button class="w-8 h-8 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center hover:bg-yellow-500 hover:text-white transition-colors" title="Скрыть/Показать" data-event="click:toggleDoctorVisibility">
+                                            <i class="fas fa-eye text-sm"></i>
+                                        </button>
+                                        <button class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors" title="Удалить" data-event="click:deleteDoctor">
+                                            <i class="fas fa-trash text-sm"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="mt-3 flex items-center text-sm text-gray-600">
+                                    <span class="font-medium">Консультация: </span>
+                                    <span class="ml-1" data-bind="doctor.consultationPrice">3500 ₽</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DoctorsTab -->
+
+            <!-- @COMPONENT: ServicesTab [Services and pricing management] -->
+            <div id="services-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Услуги / Цены</h1>
+                    <p class="text-gray-600">Управление услугами и ценами в ваших клиниках</p>
+                </div>
+
+                <div class="mb-6">
+                    <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center" data-event="click:addService">
+                        <i class="fas fa-plus mr-2"></i>
+                        Добавить услугу
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Список услуг</h3>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Услуга</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Категория</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Цена</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Клиника</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- @MAP: services.map(service => ( -->
+                                <tr class="hover:bg-gray-50" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900" data-bind="service.name">Консультация терапевта</div>
+                                        <div class="text-sm text-gray-500" data-bind="service.description">Первичный прием врача-терапевта</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800" data-bind="service.category">
+                                            Терапия
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="service.price">3500 ₽</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="service.clinic">Клиника "ЛЮДИ"</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex justify-end space-x-2">
+                                            <button class="text-primary hover:text-primary-dark" data-event="click:editService">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900" data-event="click:deleteService">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm font-medium text-gray-900" data-bind="service.name">Пластическая операция</div>
+                                        <div class="text-sm text-gray-500" data-bind="service.description">Ринопластика с коррекцией формы носа</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-purple-100 text-purple-800" data-bind="service.category">
+                                            Хирургия
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="service.price">150000 ₽</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="service.clinic">Клиника "ЛЮДИ"</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex justify-end space-x-2">
+                                            <button class="text-primary hover:text-primary-dark" data-event="click:editService">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900" data-event="click:deleteService">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ServicesTab -->
+
+            <!-- @COMPONENT: PromotionsTab [Promotions and discounts management] -->
+            <div id="promotions-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Акции</h1>
+                    <p class="text-gray-600">Управление акциями и специальными предложениями</p>
+                </div>
+
+                <div class="mb-6">
+                    <button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-md font-medium transition-colors duration-200 flex items-center" data-event="click:addPromotion">
+                        <i class="fas fa-plus mr-2"></i>
+                        Добавить акцию
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- @MAP: promotions.map(promotion => ( -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-primary" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900" data-bind="promotion.title">Скидка 20% на первичный прием</h3>
+                                <div class="flex items-center mt-2 text-sm text-gray-600">
+                                    <i class="fas fa-calendar mr-2"></i>
+                                    <span data-bind="promotion.period">01.06.2023 - 30.06.2023</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" title="Редактировать" data-event="click:editPromotion">
+                                    <i class="fas fa-pencil-alt text-sm"></i>
+                                </button>
+                                <button class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors" title="Удалить" data-event="click:deletePromotion">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm" data-bind="promotion.description">Специальное предложение для новых клиентов - скидка 20% на первичный прием у любого специалиста клиники.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                Активна
+                            </span>
+                            <span class="text-sm text-gray-500" data-bind="promotion.clinic">Клиника "ЛЮДИ"</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-secondary" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900" data-bind="promotion.title">Комплексное отбеливание зубов</h3>
+                                <div class="flex items-center mt-2 text-sm text-gray-600">
+                                    <i class="fas fa-calendar mr-2"></i>
+                                    <span data-bind="promotion.period">15.05.2023 - 15.07.2023</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="w-8 h-8 bg-primary-light text-primary rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" title="Редактировать" data-event="click:editPromotion">
+                                    <i class="fas fa-pencil-alt text-sm"></i>
+                                </button>
+                                <button class="w-8 h-8 bg-red-100 text-red-600 rounded-full flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors" title="Удалить" data-event="click:deletePromotion">
+                                    <i class="fas fa-trash text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm" data-bind="promotion.description">Комплексное отбеливание зубов + бесплатная консультация стоматолога. Акция действует до 15 июля.</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                Активна
+                            </span>
+                            <span class="text-sm text-gray-500" data-bind="promotion.clinic">Estetic Clinic</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: PromotionsTab -->
+
+            <!-- @COMPONENT: AppointmentsTab [Client appointments management] -->
+            <div id="appointments-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Клиенты / Записи</h1>
+                    <p class="text-gray-600">Управление записями клиентов и их данными</p>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Дата</label>
+                            <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Клиника</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                <option>Все клиники</option>
+                                <option>Клиника "ЛЮДИ"</option>
+                                <option>Estetic Clinic</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Врач</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                <option>Все врачи</option>
+                                <option>Демченко В.А.</option>
+                                <option>Головач В.А.</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Статус</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                <option>Все статусы</option>
+                                <option>Подтверждена</option>
+                                <option>Ожидает подтверждения</option>
+                                <option>Отменена</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Клиент</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Врач</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Дата и время</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Услуга</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Статус</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- @MAP: appointments.map(appointment => ( -->
+                                <tr class="hover:bg-gray-50" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1494790108755-2616b2cd3b8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Client photo" data-mock="true">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900" data-bind="client.name">Анна Петрова</div>
+                                                <div class="text-sm text-gray-500" data-bind="client.phone">+7 (987) 654-32-10</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900" data-bind="appointment.doctor">Демченко В.А.</div>
+                                        <div class="text-sm text-gray-500" data-bind="appointment.specialty">Пластический хирург</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900" data-bind="appointment.date">15.08.2023</div>
+                                        <div class="text-sm text-gray-500" data-bind="appointment.time">14:30</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="appointment.service">Консультация</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                            Подтверждена
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex justify-end space-x-2">
+                                            <button class="text-primary hover:text-primary-dark" title="Просмотр" data-event="click:viewAppointment">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-yellow-600 hover:text-yellow-900" title="Изменить" data-event="click:editAppointment">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900" title="Отменить" data-event="click:cancelAppointment">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex-shrink-0 h-10 w-10">
+                                                <img class="h-10 w-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Client photo" data-mock="true">
+                                            </div>
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900" data-bind="client.name">Михаил Сидоров</div>
+                                                <div class="text-sm text-gray-500" data-bind="client.phone">+7 (912) 345-67-89</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900" data-bind="appointment.doctor">Головач В.А.</div>
+                                        <div class="text-sm text-gray-500" data-bind="appointment.specialty">Кардиолог</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="text-sm text-gray-900" data-bind="appointment.date">16.08.2023</div>
+                                        <div class="text-sm text-gray-500" data-bind="appointment.time">10:00</div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="appointment.service">Консультация кардиолога</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                            Ожидает подтверждения
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <div class="flex justify-end space-x-2">
+                                            <button class="text-primary hover:text-primary-dark" title="Просмотр" data-event="click:viewAppointment">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="text-yellow-600 hover:text-yellow-900" title="Изменить" data-event="click:editAppointment">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </button>
+                                            <button class="text-red-600 hover:text-red-900" title="Отменить" data-event="click:cancelAppointment">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: AppointmentsTab -->
+
+            <!-- @COMPONENT: ReviewsTab [Reviews moderation system] -->
+            <div id="reviews-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Отзывы</h1>
+                    <p class="text-gray-600">Модерация и управление отзывами о ваших клиниках</p>
+                </div>
+
+                <!-- Review Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-comments text-blue-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Всего отзывов</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.totalReviews">124</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-check text-green-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Опубликованы</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.publishedReviews">98</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-clock text-yellow-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">На модерации</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.pendingReviews">26</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-yellow-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Средний рейтинг</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.averageRating">4.2</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- @MAP: reviews.map(review => ( -->
+                    <div class="bg-white rounded-lg shadow-sm p-6" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary-light rounded-full flex items-center justify-center">
+                                    <span class="text-primary font-semibold" data-bind="review.authorInitials">М</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="font-medium text-gray-900" data-bind="review.author">marina....@....ru</span>
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check mr-1"></i>
+                                            Проверен
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center mt-1">
+                                        <div class="flex text-yellow-400 text-sm">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <span class="ml-2 text-sm text-gray-500" data-bind="review.date">20.07.2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-green-600 hover:text-green-800" title="Одобрить" data-event="click:approveReview">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="text-red-600 hover:text-red-800" title="Отклонить" data-event="click:rejectReview">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <button class="text-primary hover:text-primary-dark" title="Ответить" data-event="click:replyToReview">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="text-sm text-gray-600 mb-2">
+                                Отзыв о враче: <span class="font-medium" data-bind="review.doctor">Петров Андрей Викторович</span>
+                                <span class="text-primary" data-bind="review.specialty">(пластический хирург)</span>
+                            </div>
+                            <p class="text-gray-800" data-bind="review.content">Отличный врач! Сделала ринопластику, результат превзошел все ожидания. Доктор очень внимательный, все подробно объяснил, операция прошла без осложнений. Рекомендую!</p>
+                        </div>
+                        
+                        <div class="bg-gray-50 rounded-lg p-4 mt-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-700">Ответ администратора</span>
+                                <span class="text-xs text-gray-500" data-bind="response.date">21.07.2025</span>
+                            </div>
+                            <p class="text-sm text-gray-700" data-bind="response.content">Уважаемая Марина, благодарим вас за отзыв! Мы рады, что вы остались довольны результатом и работой доктора Петрова. Желаем вам здоровья и будем рады видеть вас снова в нашей клинике!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6" data-mock="true">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-primary-light rounded-full flex items-center justify-center">
+                                    <span class="text-primary font-semibold" data-bind="review.authorInitials">А</span>
+                                </div>
+                                <div>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="font-medium text-gray-900" data-bind="review.author">alex_k</span>
+                                        <span class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-800">
+                                            <i class="fas fa-clock mr-1"></i>
+                                            На модерации
+                                        </span>
+                                    </div>
+                                    <div class="flex items-center mt-1">
+                                        <div class="flex text-yellow-400 text-sm">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <span class="ml-2 text-sm text-gray-500" data-bind="review.date">18.07.2025</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="text-green-600 hover:text-green-800" title="Одобрить" data-event="click:approveReview">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="text-red-600 hover:text-red-800" title="Отклонить" data-event="click:rejectReview">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                <button class="text-primary hover:text-primary-dark" title="Ответить" data-event="click:replyToReview">
+                                    <i class="fas fa-reply"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="text-sm text-gray-600 mb-2">
+                                Отзыв о клинике: <span class="font-medium" data-bind="review.clinic">Клиника "ЛЮДИ"</span>
+                            </div>
+                            <p class="text-gray-800" data-bind="review.content">Неплохая клиника, вежливый персонал. Записался на прием через сайт, все прошло быстро. Единственное - немного долго ждал в очереди, но в целом доволен.</p>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ReviewsTab -->
+
+            <!-- @COMPONENT: TariffsTab [Subscription plans management] -->
+            <div id="tariffs-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Тарифы</h1>
+                    <p class="text-gray-600">Управление тарифными планами и подписками</p>
+                </div>
+
+                <!-- Current Plan -->
+                <div class="bg-gradient-to-r from-primary to-primary-dark rounded-lg p-6 text-white mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">Текущий тариф: Профессиональный</h3>
+                            <p class="text-primary-light">Активен до 15.09.2023</p>
+                            <div class="mt-4 space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check mr-2"></i>
+                                    <span>До 5 клиник</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check mr-2"></i>
+                                    <span>Неограниченное количество врачей</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check mr-2"></i>
+                                    <span>Приоритетная поддержка</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold">2999 ₽</div>
+                            <div class="text-primary-light">в месяц</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Available Plans -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200" data-mock="true">
+                        <div class="text-center">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Базовый</h3>
+                            <div class="text-3xl font-bold text-gray-900 mb-4">999 ₽<span class="text-sm font-normal text-gray-600">/мес</span></div>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">1 клиника</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">До 10 врачей</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Базовая поддержка</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-times text-red-500 mr-2"></i>
+                                    <span class="text-sm text-gray-500">Аналитика</span>
+                                </li>
+                            </ul>
+                            <button class="w-full bg-gray-200 text-gray-800 px-4 py-2 rounded-md font-medium">
+                                Текущий план
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6 border-2 border-primary relative" data-mock="true">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-medium">Рекомендуется</span>
+                        </div>
+                        <div class="text-center">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Профессиональный</h3>
+                            <div class="text-3xl font-bold text-gray-900 mb-4">2999 ₽<span class="text-sm font-normal text-gray-600">/мес</span></div>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">До 5 клиник</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Неограниченно врачей</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Приоритетная поддержка</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Расширенная аналитика</span>
+                                </li>
+                            </ul>
+                            <button class="w-full bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-primary-dark transition-colors" disabled>
+                                Активен
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6 border border-gray-200" data-mock="true">
+                        <div class="text-center">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Корпоративный</h3>
+                            <div class="text-3xl font-bold text-gray-900 mb-4">4999 ₽<span class="text-sm font-normal text-gray-600">/мес</span></div>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Неограниченно клиник</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Неограниченно врачей</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">VIP поддержка</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-green-500 mr-2"></i>
+                                    <span class="text-sm">Полная аналитика</span>
+                                </li>
+                            </ul>
+                            <button class="w-full bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-primary-dark transition-colors" data-event="click:upgradePlan">
+                                Перейти на тариф
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: TariffsTab -->
+
+            <!-- @COMPONENT: StatisticsTab [Analytics and reporting] -->
+            <div id="statistics-tab" class="tab-content hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Статистика</h1>
+                    <p class="text-gray-600">Аналитика и отчеты по вашим клиникам</p>
+                </div>
+
+                <!-- Time Range Selector -->
+                <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+                    <div class="flex items-center space-x-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Период</label>
+                            <select class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                <option>Последние 30 дней</option>
+                                <option>Последние 3 месяца</option>
+                                <option>Последние 6 месяцев</option>
+                                <option>Последний год</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Клиника</label>
+                            <select class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                                <option>Все клиники</option>
+                                <option>Клиника "ЛЮДИ"</option>
+                                <option>Estetic Clinic</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-eye text-blue-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Просмотры профиля</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.profileViews">2,847</p>
+                                <p class="text-sm text-green-600">+12% за месяц</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-calendar-check text-green-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Записи на прием</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.appointments">156</p>
+                                <p class="text-sm text-green-600">+8% за месяц</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-star text-yellow-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Новые отзывы</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.newReviews">23</p>
+                                <p class="text-sm text-green-600">+15% за месяц</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg p-6 shadow-sm">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-ruble-sign text-purple-600"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm font-medium text-gray-600">Доход</p>
+                                <p class="text-2xl font-bold text-gray-900" data-bind="stats.revenue">1,254,800 ₽</p>
+                                <p class="text-sm text-green-600">+24% за месяц</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Динамика записей</h3>
+                        <!-- @FUNCTIONALITY: This chart should implement appointment trends visualization using Chart.js or similar library -->
+                        <div class="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-500">График записей по дням</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Популярные услуги</h3>
+                        <!-- @FUNCTIONALITY: This chart should show service popularity using a pie/donut chart -->
+                        <div class="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-500">Диаграмма популярных услуг</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Analytics Table -->
+                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900">Детальная статистика по врачам</h3>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Врач</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Записи</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Отзывы</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Рейтинг</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Доход</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <!-- @MAP: doctorStats.map(stat => ( -->
+                                <tr class="hover:bg-gray-50" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img class="h-10 w-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Doctor photo" data-mock="true">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900" data-bind="doctor.name">Демченко В.А.</div>
+                                                <div class="text-sm text-gray-500" data-bind="doctor.specialty">Пластический хирург</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="stats.appointments">78</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="stats.reviews">12</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400 text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                            </div>
+                                            <span class="ml-2 text-sm text-gray-900" data-bind="stats.rating">5.0</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="stats.revenue">390,000 ₽</td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50" data-mock="true">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <img class="h-10 w-10 rounded-full object-cover" src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Doctor photo" data-mock="true">
+                                            <div class="ml-4">
+                                                <div class="text-sm font-medium text-gray-900" data-bind="doctor.name">Головач В.А.</div>
+                                                <div class="text-sm text-gray-500" data-bind="doctor.specialty">Кардиолог</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="stats.appointments">45</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="stats.reviews">8</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="flex text-yellow-400 text-sm">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="far fa-star"></i>
+                                            </div>
+                                            <span class="ml-2 text-sm text-gray-900" data-bind="stats.rating">4.2</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" data-bind="stats.revenue">157,500 ₽</td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: StatisticsTab -->
+        </main>
+    </div>
+
+    <!-- Modal for file uploads -->
+    <div id="upload-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center" data-implementation="Use ObjectUploader component for file uploads">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-lg font-semibold mb-4">Загрузка файла</h3>
+            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                <p class="text-gray-600 mb-4">Перетащите файл сюда или нажмите для выбора</p>
+                <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors">
+                    Выбрать файл
+                </button>
+            </div>
+            <div class="flex justify-end mt-6 space-x-3">
+                <button class="px-4 py-2 text-gray-600 hover:text-gray-800" data-event="click:closeModal">Отмена</button>
+                <button class="bg-primary text-white px-4 py-2 rounded-md hover:bg-primary-dark transition-colors" data-event="click:uploadFile">
+                    Загрузить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        (function() {
+            // Tab switching functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const sidebarLinks = document.querySelectorAll('.sidebar-link');
+                const tabContents = document.querySelectorAll('.tab-content');
+                
+                sidebarLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const tabId = this.getAttribute('data-tab');
+                        
+                        // Remove active class from all links and tabs
+                        sidebarLinks.forEach(l => l.classList.remove('active'));
+                        tabContents.forEach(t => t.classList.add('hidden'));
+                        
+                        // Add active class to clicked link and show corresponding tab
+                        this.classList.add('active');
+                        const targetTab = document.getElementById(tabId + '-tab');
+                        if (targetTab) {
+                            targetTab.classList.remove('hidden');
+                        }
+                    });
+                });
+                
+                // Filter buttons for clinics in doctors tab
+                const clinicFilterBtns = document.querySelectorAll('.clinic-filter-btn');
+                clinicFilterBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        clinicFilterBtns.forEach(b => b.classList.remove('active'));
+                        this.classList.add('active');
+                        // TODO: Implement clinic filtering logic
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <style>
+        .sidebar-link {
+            @apply block px-4 py-3 text-gray-300 hover:bg-slate-700 hover:text-white rounded-md transition-colors duration-200 flex items-center;
+        }
+        
+        .sidebar-link.active {
+            @apply bg-slate-700 text-white;
+        }
+        
+        .clinic-filter-btn {
+            @apply px-4 py-2 bg-white border border-gray-300 rounded-full text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer whitespace-nowrap;
+        }
+        
+        .clinic-filter-btn.active {
+            @apply bg-primary text-white border-primary;
+        }
+        
+        .clinic-address {
+            @apply hidden;
+        }
+        
+        .clinic-filter-btn.active .clinic-address {
+            @apply inline ml-2 pl-2 border-l border-white text-xs;
+        }
+    </style>
+</body>
+</html>

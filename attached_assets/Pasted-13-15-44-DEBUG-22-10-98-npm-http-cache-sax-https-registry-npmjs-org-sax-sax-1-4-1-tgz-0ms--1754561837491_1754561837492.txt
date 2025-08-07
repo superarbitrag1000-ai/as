@@ -1,0 +1,360 @@
+13:15:44 | DEBUG | #22 10.98 npm http cache sax@https://registry.npmjs.org/sax/-/sax-1.4.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache iconv-lite@https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.4.24.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache argparse@https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache is-extglob@https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache binary-extensions@https://registry.npmjs.org/binary-extensions/-/binary-extensions-2.3.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache to-regex-range@https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache follow-redirects@https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.11.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache ansi-colors@https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache ms@https://registry.npmjs.org/ms/-/ms-2.1.3.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache fill-range@https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache picomatch@https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache readdirp@https://registry.npmjs.org/readdirp/-/readdirp-3.6.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache normalize-path@https://registry.npmjs.org/normalize-path/-/normalize-path-3.0.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache is-glob@https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.98 npm http cache is-binary-path@https://registry.npmjs.org/is-binary-path/-/is-binary-path-2.1.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache glob-parent@https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache braces@https://registry.npmjs.org/braces/-/braces-3.0.3.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache anymatch@https://registry.npmjs.org/anymatch/-/anymatch-3.1.3.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache supports-color@https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache extrareqp2@https://registry.npmjs.org/extrareqp2/-/extrareqp2-1.0.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache tslib@https://registry.npmjs.org/tslib/-/tslib-1.9.3.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache signal-exit@https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache shimmer@https://registry.npmjs.org/shimmer/-/shimmer-1.2.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache require-in-the-middle@https://registry.npmjs.org/require-in-the-middle/-/require-in-the-middle-5.2.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache ws@https://registry.npmjs.org/ws/-/ws-7.5.10.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache proxy-agent@https://registry.npmjs.org/proxy-agent/-/proxy-agent-6.4.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache fast-json-patch@https://registry.npmjs.org/fast-json-patch/-/fast-json-patch-3.1.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 10.99 npm http cache chalk@https://registry.npmjs.org/chalk/-/chalk-3.0.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache vizion@https://registry.npmjs.org/vizion/-/vizion-2.2.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache async@https://registry.npmjs.org/async/-/async-2.6.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache sprintf-js@https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.1.2.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache source-map-support@https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache semver@https://registry.npmjs.org/semver/-/semver-7.7.2.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache promptly@https://registry.npmjs.org/promptly/-/promptly-2.2.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pm2-sysmonit@https://registry.npmjs.org/pm2-sysmonit/-/pm2-sysmonit-1.2.8.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pidusage@https://registry.npmjs.org/pidusage/-/pidusage-2.0.21.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pm2-multimeter@https://registry.npmjs.org/pm2-multimeter/-/pm2-multimeter-0.1.2.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pm2-deploy@https://registry.npmjs.org/pm2-deploy/-/pm2-deploy-1.0.2.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pm2-axon-rpc@https://registry.npmjs.org/pm2-axon-rpc/-/pm2-axon-rpc-0.7.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pm2-axon@https://registry.npmjs.org/pm2-axon/-/pm2-axon-4.0.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache pidusage@https://registry.npmjs.org/pidusage/-/pidusage-3.0.2.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.00 npm http cache needle@https://registry.npmjs.org/needle/-/needle-2.4.0.tgz 1ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache debug@https://registry.npmjs.org/debug/-/debug-3.2.7.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache mkdirp@https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache js-yaml@https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache fclone@https://registry.npmjs.org/fclone/-/fclone-1.0.11.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache eventemitter2@https://registry.npmjs.org/eventemitter2/-/eventemitter2-5.0.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache enquirer@https://registry.npmjs.org/enquirer/-/enquirer-2.3.6.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache debug@https://registry.npmjs.org/debug/-/debug-4.4.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache dayjs@https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache croner@https://registry.npmjs.org/croner/-/croner-4.1.97.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache commander@https://registry.npmjs.org/commander/-/commander-2.15.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache cli-tableau@https://registry.npmjs.org/cli-tableau/-/cli-tableau-2.0.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache chokidar@https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache blessed@https://registry.npmjs.org/blessed/-/blessed-0.1.81.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache async@https://registry.npmjs.org/async/-/async-3.2.6.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache ansis@https://registry.npmjs.org/ansis/-/ansis-4.0.0-node10.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.01 npm http cache @pm2/pm2-version-check@https://registry.npmjs.org/@pm2/pm2-version-check/-/pm2-version-check-1.0.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache @pm2/js-api@https://registry.npmjs.org/@pm2/js-api/-/js-api-0.8.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache eventemitter2@https://registry.npmjs.org/eventemitter2/-/eventemitter2-6.4.9.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache debug@https://registry.npmjs.org/debug/-/debug-4.3.7.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache async@https://registry.npmjs.org/async/-/async-2.6.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache @pm2/io@https://registry.npmjs.org/@pm2/io/-/io-6.1.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache lru-cache@https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache semver@https://registry.npmjs.org/semver/-/semver-7.5.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache eventemitter2@https://registry.npmjs.org/eventemitter2/-/eventemitter2-6.4.9.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache debug@https://registry.npmjs.org/debug/-/debug-4.3.7.tgz 1ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache async@https://registry.npmjs.org/async/-/async-2.6.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache @pm2/agent@https://registry.npmjs.org/@pm2/agent/-/agent-2.1.1.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache lru-cache@https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.02 npm http cache semver@https://registry.npmjs.org/semver/-/semver-7.5.4.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.03 npm http cache debug@https://registry.npmjs.org/debug/-/debug-4.3.7.tgz 0ms (cache hit)
+13:15:44 | DEBUG | #22 11.03 npm http cache dayjs@https://registry.npmjs.org/dayjs/-/dayjs-1.8.36.tgz 0ms (cache hit)
+13:15:46 | DEBUG | #22 13.82 npm http fetch GET 200 https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz 2770ms (cache miss)
+13:15:46 | DEBUG | #22 13.90 npm http fetch GET 200 https://registry.npmjs.org/ini/-/ini-1.3.8.tgz 2858ms (cache miss)
+13:15:46 | DEBUG | #22 13.90 npm http fetch GET 200 https://registry.npmjs.org/git-node-fs/-/git-node-fs-1.0.0.tgz 2860ms (cache miss)
+13:15:46 | DEBUG | #22 13.98 npm http fetch GET 200 https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz 2943ms (cache miss)
+13:15:46 | DEBUG | #22 13.98 npm http fetch GET 200 https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz 2929ms (cache miss)
+13:15:46 | DEBUG | #22 14.04 npm http fetch GET 200 https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz 2991ms (cache miss)
+13:15:46 | DEBUG | #22 14.04 npm http fetch GET 200 https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz 2991ms (cache miss)
+13:15:46 | DEBUG | #22 14.05 npm http fetch GET 200 https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz 3005ms (cache miss)
+13:15:46 | DEBUG | #22 14.05 npm http fetch GET 200 https://registry.npmjs.org/bodec/-/bodec-0.1.0.tgz 3012ms (cache miss)
+13:15:46 | DEBUG | #22 14.12 npm http fetch GET 200 https://registry.npmjs.org/git-sha1/-/git-sha1-0.1.2.tgz 3085ms (cache miss)
+13:15:47 | DEBUG | #22 14.12 npm http fetch GET 200 https://registry.npmjs.org/module-details-from-path/-/module-details-from-path-1.0.4.tgz 3057ms (cache miss)
+13:15:47 | DEBUG | #22 14.12 npm http fetch GET 200 https://registry.npmjs.org/json-stringify-safe/-/json-stringify-safe-5.0.1.tgz 3080ms (cache miss)
+13:15:47 | DEBUG | #22 14.13 npm http fetch GET 200 https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz 3012ms (cache miss)
+13:15:47 | DEBUG | #22 14.18 npm http fetch GET 200 https://registry.npmjs.org/culvert/-/culvert-0.1.2.tgz 3153ms (cache miss)
+13:15:47 | DEBUG | #22 14.20 npm http fetch GET 200 https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz 3086ms (cache miss)
+13:15:47 | DEBUG | #22 14.20 npm http fetch GET 200 https://registry.npmjs.org/amp-message/-/amp-message-0.1.2.tgz 3076ms (cache miss)
+13:15:47 | DEBUG | #22 14.21 npm http fetch GET 200 https://registry.npmjs.org/run-series/-/run-series-1.1.9.tgz 3083ms (cache miss)
+13:15:47 | DEBUG | #22 14.27 npm http fetch GET 200 https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz 3147ms (cache miss)
+13:15:47 | DEBUG | #22 14.27 npm http fetch GET 200 https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.11.tgz 3139ms (cache miss)
+13:15:47 | DEBUG | #22 14.27 npm http fetch GET 200 https://registry.npmjs.org/sax/-/sax-1.4.1.tgz 3142ms (cache miss)
+13:15:47 | DEBUG | #22 14.33 npm http fetch GET 200 https://registry.npmjs.org/netmask/-/netmask-2.0.2.tgz 3245ms (cache miss)
+13:15:47 | DEBUG | #22 14.34 npm http fetch GET 200 https://registry.npmjs.org/normalize-path/-/normalize-path-3.0.0.tgz 3200ms (cache miss)
+13:15:47 | DEBUG | #22 14.41 npm http fetch GET 200 https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz 3270ms (cache miss)
+13:15:47 | DEBUG | #22 14.41 npm http fetch GET 200 https://registry.npmjs.org/binary-extensions/-/binary-extensions-2.3.0.tgz 3279ms (cache miss)
+13:15:47 | DEBUG | #22 14.41 npm http fetch GET 200 https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz 3280ms (cache miss)
+13:15:47 | DEBUG | #22 14.41 npm http fetch GET 200 https://registry.npmjs.org/is-binary-path/-/is-binary-path-2.1.0.tgz 3270ms (cache miss)
+13:15:47 | DEBUG | #22 14.41 npm http fetch GET 200 https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz 3268ms (cache miss)
+13:15:47 | DEBUG | #22 14.42 npm http fetch GET 200 https://registry.npmjs.org/require-in-the-middle/-/require-in-the-middle-5.2.0.tgz 3261ms (cache miss)
+13:15:47 | DEBUG | #22 14.42 npm http fetch GET 200 https://registry.npmjs.org/shimmer/-/shimmer-1.2.1.tgz 3264ms (cache miss)
+13:15:47 | DEBUG | #22 14.49 npm http fetch GET 200 https://registry.npmjs.org/amp/-/amp-0.3.1.tgz 3362ms (cache miss)
+13:15:47 | DEBUG | #22 14.49 npm http fetch GET 200 https://registry.npmjs.org/anymatch/-/anymatch-3.1.3.tgz 3346ms (cache miss)
+13:15:47 | DEBUG | #22 14.50 npm http fetch GET 200 https://registry.npmjs.org/pm2-multimeter/-/pm2-multimeter-0.1.2.tgz 3331ms (cache miss)
+13:15:47 | DEBUG | #22 14.53 npm http fetch GET 200 https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz 3456ms (cache miss)
+13:15:47 | DEBUG | #22 14.54 npm http fetch GET 200 https://registry.npmjs.org/lru-cache/-/lru-cache-7.18.3.tgz 3430ms (cache miss)
+13:15:47 | DEBUG | #22 14.54 npm http fetch GET 200 https://registry.npmjs.org/charm/-/charm-0.1.2.tgz 3419ms (cache miss)
+13:15:47 | DEBUG | #22 14.54 npm http fetch GET 200 https://registry.npmjs.org/ansi-colors/-/ansi-colors-4.1.3.tgz 3410ms (cache miss)
+13:15:47 | DEBUG | #22 14.55 npm http fetch GET 200 https://registry.npmjs.org/braces/-/braces-3.0.3.tgz 3398ms (cache miss)
+13:15:47 | DEBUG | #22 14.55 npm http fetch GET 200 https://registry.npmjs.org/readdirp/-/readdirp-3.6.0.tgz 3409ms (cache miss)
+13:15:47 | DEBUG | #22 14.55 npm http fetch GET 200 https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz 3408ms (cache miss)
+13:15:47 | DEBUG | #22 14.56 npm http fetch GET 200 https://registry.npmjs.org/promptly/-/promptly-2.2.0.tgz 3400ms (cache miss)
+13:15:47 | DEBUG | #22 14.57 npm http fetch GET 200 https://registry.npmjs.org/eventemitter2/-/eventemitter2-5.0.1.tgz 3387ms (cache miss)
+13:15:47 | DEBUG | #22 14.57 npm http fetch GET 200 https://registry.npmjs.org/pm2-axon-rpc/-/pm2-axon-rpc-0.7.1.tgz 3396ms (cache miss)
+13:15:47 | DEBUG | #22 14.57 npm http fetch GET 200 https://registry.npmjs.org/pidusage/-/pidusage-3.0.2.tgz 3397ms (cache miss)
+13:15:47 | DEBUG | #22 14.62 npm http fetch GET 200 https://registry.npmjs.org/pm2-deploy/-/pm2-deploy-1.0.2.tgz 3452ms (cache miss)
+13:15:47 | DEBUG | #22 14.66 npm http fetch GET 200 https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.5.tgz 3550ms (cache miss)
+13:15:47 | DEBUG | #22 14.66 npm http fetch GET 200 https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz 3530ms (cache miss)
+13:15:47 | DEBUG | #22 14.66 npm http fetch GET 200 https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz 3528ms (cache miss)
+13:15:47 | DEBUG | #22 14.68 npm http fetch GET 200 https://registry.npmjs.org/cli-tableau/-/cli-tableau-2.0.1.tgz 3491ms (cache miss)
+13:15:47 | DEBUG | #22 14.68 npm http fetch GET 200 https://registry.npmjs.org/ansis/-/ansis-4.0.0-node10.tgz 3490ms (cache miss)
+13:15:47 | DEBUG | #22 14.68 npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-4.3.7.tgz 3487ms (cache miss)
+13:15:47 | DEBUG | #22 14.69 npm http fetch GET 200 https://registry.npmjs.org/@pm2/pm2-version-check/-/pm2-version-check-1.0.4.tgz 3490ms (cache miss)
+13:15:47 | DEBUG | #22 14.70 npm http fetch GET 200 https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz 3623ms (cache miss)
+13:15:47 | DEBUG | #22 14.71 npm http fetch GET 200 https://registry.npmjs.org/pm2-sysmonit/-/pm2-sysmonit-1.2.8.tgz 3547ms (cache miss)
+13:15:47 | DEBUG | #22 14.75 npm http fetch GET 200 https://registry.npmjs.org/pidusage/-/pidusage-2.0.21.tgz 3580ms (cache miss)
+13:15:47 | DEBUG | #22 14.75 npm http fetch GET 200 https://registry.npmjs.org/fclone/-/fclone-1.0.11.tgz 3572ms (cache miss)
+13:15:47 | DEBUG | #22 14.75 npm http fetch GET 200 https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz 3575ms (cache miss)
+13:15:47 | DEBUG | #22 14.76 npm http fetch GET 200 https://registry.npmjs.org/eventemitter2/-/eventemitter2-6.4.9.tgz 3556ms (cache miss)
+13:15:47 | DEBUG | #22 14.77 npm http fetch GET 200 https://registry.npmjs.org/jsbn/-/jsbn-1.1.0.tgz 3727ms (cache miss)
+13:15:47 | DEBUG | #22 14.79 npm http fetch GET 200 https://registry.npmjs.org/tslib/-/tslib-1.9.3.tgz 3643ms (cache miss)
+13:15:47 | DEBUG | #22 14.79 npm http fetch GET 200 https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.1.2.tgz 3634ms (cache miss)
+13:15:47 | DEBUG | #22 14.81 npm http fetch GET 200 https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.1.tgz 3758ms (cache miss)
+13:15:47 | DEBUG | #22 14.83 npm http fetch GET 200 https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-6.0.2.tgz 3743ms (cache miss)
+13:15:47 | DEBUG | #22 14.83 npm http fetch GET 200 https://registry.npmjs.org/pac-proxy-agent/-/pac-proxy-agent-7.2.0.tgz 3720ms (cache miss)
+13:15:47 | DEBUG | #22 14.84 npm http fetch GET 200 https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz 3657ms (cache miss)
+13:15:47 | DEBUG | #22 14.85 npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-4.3.7.tgz 3643ms (cache miss)
+13:15:47 | DEBUG | #22 14.85 npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-4.3.7.tgz 3640ms (cache miss)
+13:15:47 | DEBUG | #22 14.92 npm http fetch GET 200 https://registry.npmjs.org/degenerator/-/degenerator-5.0.1.tgz 3835ms (cache miss)
+13:15:47 | DEBUG | #22 14.93 npm http fetch GET 200 https://registry.npmjs.org/proxy-agent/-/proxy-agent-6.4.0.tgz 3768ms (cache miss)
+13:15:47 | DEBUG | #22 14.94 npm http fetch GET 200 https://registry.npmjs.org/eventemitter2/-/eventemitter2-6.4.9.tgz 3745ms (cache miss)
+13:15:47 | DEBUG | #22 14.96 npm http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 3841ms (cache miss)
+13:15:47 | DEBUG | #22 14.98 npm http fetch GET 200 https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz 3873ms (cache miss)
+13:15:47 | DEBUG | #22 15.00 npm http fetch GET 200 https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.1.3.tgz 3949ms (cache miss)
+13:15:47 | DEBUG | #22 15.01 npm http fetch GET 200 https://registry.npmjs.org/tx2/-/tx2-1.0.5.tgz 3894ms (cache miss)
+13:15:47 | DEBUG | #22 15.03 npm http fetch GET 200 https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz 3952ms (cache miss)
+13:15:47 | DEBUG | #22 15.04 npm http fetch GET 200 https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz 3958ms (cache miss)
+13:15:47 | DEBUG | #22 15.04 npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-3.2.7.tgz 3866ms (cache miss)
+13:15:47 | DEBUG | #22 15.09 npm http fetch GET 200 https://registry.npmjs.org/commander/-/commander-2.15.1.tgz 3904ms (cache miss)
+13:15:47 | DEBUG | #22 15.14 npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz 3977ms (cache miss)
+13:15:48 | DEBUG | #22 15.15 npm http fetch GET 200 https://registry.npmjs.org/ws/-/ws-7.5.10.tgz 3992ms (cache miss)
+13:15:48 | DEBUG | #22 15.19 npm http fetch GET 200 https://registry.npmjs.org/chalk/-/chalk-3.0.0.tgz 4033ms (cache miss)
+13:15:48 | DEBUG | #22 15.24 npm http fetch GET 200 https://registry.npmjs.org/smart-buffer/-/smart-buffer-4.2.0.tgz 4194ms (cache miss)
+13:15:48 | DEBUG | #22 15.30 npm http fetch GET 200 https://registry.npmjs.org/source-map-support/-/source-map-support-0.5.21.tgz 4136ms (cache miss)
+13:15:48 | DEBUG | #22 15.34 npm http fetch GET 200 https://registry.npmjs.org/tv4/-/tv4-1.3.0.tgz 4216ms (cache miss)
+13:15:48 | DEBUG | #22 15.56 npm http fetch GET 200 https://registry.npmjs.org/pm2-axon/-/pm2-axon-4.0.1.tgz 4391ms (cache miss)
+13:15:48 | DEBUG | #22 15.60 npm http fetch GET 200 https://registry.npmjs.org/get-uri/-/get-uri-6.0.5.tgz 4488ms (cache miss)
+13:15:48 | DEBUG | #22 15.69 npm http fetch GET 200 https://registry.npmjs.org/croner/-/croner-4.1.97.tgz 4508ms (cache miss)
+13:15:48 | DEBUG | #22 15.82 npm http fetch GET 200 https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz 4739ms (cache miss)
+13:15:48 | DEBUG | #22 15.84 npm http fetch GET 200 https://registry.npmjs.org/fast-json-patch/-/fast-json-patch-3.1.1.tgz 4683ms (cache miss)
+13:15:48 | DEBUG | #22 15.94 npm http fetch GET 200 https://registry.npmjs.org/basic-ftp/-/basic-ftp-5.0.5.tgz 4833ms (cache miss)
+13:15:48 | DEBUG | #22 15.95 npm http fetch GET 200 https://registry.npmjs.org/socks/-/socks-2.8.6.tgz 4900ms (cache miss)
+13:15:48 | DEBUG | #22 16.03 npm http fetch GET 200 https://registry.npmjs.org/pac-resolver/-/pac-resolver-7.0.1.tgz 4919ms (cache miss)
+13:15:48 | DEBUG | #22 16.03 npm http fetch GET 200 https://registry.npmjs.org/vizion/-/vizion-2.2.1.tgz 4874ms (cache miss)
+13:15:48 | DEBUG | #22 16.12 npm http fetch GET 200 https://registry.npmjs.org/semver/-/semver-7.5.4.tgz 4919ms (cache miss)
+13:15:49 | DEBUG | #22 16.19 npm http fetch GET 200 https://registry.npmjs.org/enquirer/-/enquirer-2.3.6.tgz 5004ms (cache miss)
+13:15:49 | DEBUG | #22 16.19 npm http fetch GET 200 https://registry.npmjs.org/@pm2/agent/-/agent-2.1.1.tgz 4981ms (cache miss)
+13:15:49 | DEBUG | #22 16.21 npm http fetch GET 200 https://registry.npmjs.org/needle/-/needle-2.4.0.tgz 5035ms (cache miss)
+13:15:49 | DEBUG | #22 16.28 npm http fetch GET 200 https://registry.npmjs.org/semver/-/semver-7.5.4.tgz 5075ms (cache miss)
+13:15:49 | DEBUG | #22 16.29 npm http fetch GET 200 https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.0.tgz 5112ms (cache miss)
+13:15:49 | DEBUG | #22 16.35 npm http fetch GET 200 https://registry.npmjs.org/ip-address/-/ip-address-9.0.5.tgz 5300ms (cache miss)
+13:15:49 | DEBUG | #22 16.46 npm http fetch GET 200 https://registry.npmjs.org/@pm2/js-api/-/js-api-0.8.0.tgz 5260ms (cache miss)
+13:15:49 | DEBUG | #22 16.49 npm http fetch GET 200 https://registry.npmjs.org/extrareqp2/-/extrareqp2-1.0.0.tgz 5338ms (cache miss)
+13:15:49 | DEBUG | #22 16.58 npm http fetch GET 200 https://registry.npmjs.org/ast-types/-/ast-types-0.13.4.tgz 5500ms (cache miss)
+13:15:49 | DEBUG | #22 16.73 npm http fetch GET 200 https://registry.npmjs.org/pako/-/pako-0.2.9.tgz 5696ms (cache miss)
+13:15:49 | DEBUG | #22 16.74 npm http fetch GET 200 https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz 5665ms (cache miss)
+13:15:49 | DEBUG | #22 16.75 npm http fetch GET 200 https://registry.npmjs.org/js-git/-/js-git-0.7.8.tgz 5712ms (cache miss)
+13:15:49 | DEBUG | #22 16.81 npm http fetch GET 200 https://registry.npmjs.org/systeminformation/-/systeminformation-5.27.7.tgz 5689ms (cache miss)
+13:15:50 | DEBUG | #22 17.47 npm http fetch GET 200 https://registry.npmjs.org/@pm2/io/-/io-6.1.0.tgz 6269ms (cache miss)
+13:15:50 | DEBUG | #22 17.80 npm http fetch GET 200 https://registry.npmjs.org/async/-/async-2.6.4.tgz 6642ms (cache miss)
+13:15:50 | DEBUG | #22 17.87 npm http fetch GET 200 https://registry.npmjs.org/async/-/async-2.6.4.tgz 6664ms (cache miss)
+13:15:50 | DEBUG | #22 17.88 npm http fetch GET 200 https://registry.npmjs.org/async/-/async-2.6.4.tgz 6678ms (cache miss)
+13:15:50 | DEBUG | #22 17.97 npm http fetch GET 200 https://registry.npmjs.org/async/-/async-3.2.6.tgz 6775ms (cache miss)
+13:15:50 | DEBUG | #22 17.99 npm http fetch GET 200 https://registry.npmjs.org/resolve/-/resolve-1.22.10.tgz 6931ms (cache miss)
+13:15:50 | DEBUG | #22 18.01 npm http fetch GET 200 https://registry.npmjs.org/@tootallnate/quickjs-emscripten/-/quickjs-emscripten-0.23.0.tgz 6901ms (cache miss)
+13:15:50 | DEBUG | #22 18.03 npm http fetch GET 200 https://registry.npmjs.org/blessed/-/blessed-0.1.81.tgz 6847ms (cache miss)
+13:15:50 | DEBUG | #22 18.08 npm http fetch GET 200 https://registry.npmjs.org/pm2/-/pm2-6.0.8.tgz 7052ms (cache miss)
+13:15:51 | DEBUG | #22 18.80 npm http fetch GET 200 https://registry.npmjs.org/dayjs/-/dayjs-1.8.36.tgz 7589ms (cache miss)
+13:15:51 | DEBUG | #22 18.87 npm http fetch GET 200 https://registry.npmjs.org/dayjs/-/dayjs-1.11.13.tgz 7690ms (cache miss)
+13:15:52 | DEBUG | #22 19.17 
+13:15:52 | DEBUG | #22 19.17 added 135 packages in 19s
+13:15:52 | DEBUG | #22 19.17 
+13:15:52 | DEBUG | #22 19.17 13 packages are looking for funding
+13:15:52 | DEBUG | #22 19.17   run `npm fund` for details
+13:15:52 | DEBUG | #22 19.18 npm verbose cwd /opt/build
+13:15:52 | DEBUG | #22 19.18 npm verbose os Linux 5.15.0-142-generic
+13:15:52 | DEBUG | #22 19.18 npm verbose node v22.18.0
+13:15:52 | DEBUG | #22 19.18 npm verbose npm  v10.9.3
+13:15:52 | DEBUG | #22 19.18 npm verbose exit 0
+13:15:52 | DEBUG | #22 19.18 npm info ok
+13:15:52 | DEBUG | #22 DONE 19.5s
+13:15:52 | DEBUG | 
+13:15:52 | DEBUG | #23 exporting to image
+13:15:52 | DEBUG | #23 exporting layers
+13:16:14 | DEBUG | #23 exporting layers 22.3s done
+13:16:14 | DEBUG | #23 writing image sha256:d9d606bd5c313da45947f39cd110777eee1f0f735f4bbba77d1a4c8861fa06d8
+13:16:14 | DEBUG | #23 writing image sha256:d9d606bd5c313da45947f39cd110777eee1f0f735f4bbba77d1a4c8861fa06d8 done
+13:16:14 | DEBUG | #23 naming to docker.io/library/node22 done
+13:16:14 | DEBUG | #23 DONE 22.3s
+13:16:14 | Layer node22 built successfully
+13:16:14 | Building keys layer
+13:16:15 | DEBUG | #0 building with "default" instance using docker driver
+13:16:15 | DEBUG | 
+13:16:15 | DEBUG | #1 [internal] load build definition from Dockerfile
+13:16:15 | DEBUG | #1 transferring dockerfile: 151B done
+13:16:15 | DEBUG | #1 DONE 0.0s
+13:16:15 | DEBUG | 
+13:16:15 | DEBUG | #2 [internal] load metadata for docker.io/library/node22:latest
+13:16:15 | DEBUG | #2 DONE 0.0s
+13:16:15 | DEBUG | 
+13:16:15 | DEBUG | #3 [internal] load .dockerignore
+13:16:15 | DEBUG | #3 transferring context: 2B done
+13:16:15 | DEBUG | #3 DONE 0.0s
+13:16:15 | DEBUG | 
+13:16:15 | DEBUG | #4 [1/4] FROM docker.io/library/node22:latest
+13:16:15 | DEBUG | #4 DONE 0.1s
+13:16:15 | DEBUG | 
+13:16:15 | DEBUG | #5 [2/4] WORKDIR /opt/build
+13:16:15 | DEBUG | #5 DONE 0.0s
+13:16:15 | DEBUG | 
+13:16:15 | DEBUG | #6 [3/4] RUN mkdir -p /root/.ssh
+13:16:15 | DEBUG | #6 DONE 0.4s
+13:16:16 | DEBUG | 
+13:16:16 | DEBUG | #7 [4/4] RUN ssh-keyscan -t rsa github.com > /root/.ssh/known_hosts
+13:16:16 | DEBUG | #7 0.603 # github.com:22 SSH-2.0-1581bab2
+13:16:16 | DEBUG | #7 DONE 0.9s
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #8 exporting to image
+13:16:17 | DEBUG | #8 exporting layers 0.1s done
+13:16:17 | DEBUG | #8 writing image sha256:80897c237ea8ce656955f2b64b54046b31d3c52a7ac5ae555cb8284adf924328
+13:16:17 | DEBUG | #8 writing image sha256:80897c237ea8ce656955f2b64b54046b31d3c52a7ac5ae555cb8284adf924328 done
+13:16:17 | DEBUG | #8 naming to docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-keys done
+13:16:17 | DEBUG | #8 DONE 0.1s
+13:16:17 | Layer final-image-a498f59e-785a-4338-b38b-d06647ae8cad-keys built successfully
+13:16:17 | Cloning code
+13:16:17 | Building code layer
+13:16:17 | DEBUG | #0 building with "default" instance using docker driver
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #1 [internal] load build definition from Dockerfile
+13:16:17 | DEBUG | #1 transferring dockerfile: 349B 0.0s done
+13:16:17 | DEBUG | #1 DONE 0.0s
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #2 [internal] load metadata for docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-keys:latest
+13:16:17 | DEBUG | #2 DONE 0.0s
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #3 [internal] load .dockerignore
+13:16:17 | DEBUG | #3 transferring context: 2B done
+13:16:17 | DEBUG | #3 DONE 0.0s
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #4 [1/6] FROM docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-keys:latest
+13:16:17 | DEBUG | #4 DONE 0.1s
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #5 [2/6] WORKDIR /opt/build
+13:16:17 | DEBUG | #5 DONE 0.0s
+13:16:17 | DEBUG | 
+13:16:17 | DEBUG | #6 [3/6] RUN git clone "https://github.com/superarbitrag1000-ai/doc.git" -b main /opt/build
+13:16:17 | DEBUG | #6 0.304 Cloning into '/opt/build'...
+13:16:20 | DEBUG | #6 DONE 2.9s
+13:16:20 | DEBUG | 
+13:16:20 | DEBUG | #7 [4/6] RUN cd /opt/build
+13:16:20 | DEBUG | #7 DONE 0.4s
+13:16:21 | DEBUG | 
+13:16:21 | DEBUG | #8 [5/6] RUN git remote rm origin
+13:16:21 | DEBUG | #8 DONE 0.4s
+13:16:21 | DEBUG | 
+13:16:21 | DEBUG | #9 [6/6] RUN git checkout 0520d1c877651576fe4f7549400fb29089667812
+13:16:21 | DEBUG | #9 0.529 Note: switching to '0520d1c877651576fe4f7549400fb29089667812'.
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529 You are in 'detached HEAD' state. You can look around, make experimental
+13:16:21 | DEBUG | #9 0.529 changes and commit them, and you can discard any commits you make in this
+13:16:21 | DEBUG | #9 0.529 state without impacting any branches by switching back to a branch.
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529 If you want to create a new branch to retain commits you create, you may
+13:16:21 | DEBUG | #9 0.529 do so (now or later) by using -c with the switch command. Example:
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529   git switch -c <new-branch-name>
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529 Or undo this operation with:
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529   git switch -
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529 Turn off this advice by setting config variable advice.detachedHead to false
+13:16:21 | DEBUG | #9 0.529 
+13:16:21 | DEBUG | #9 0.529 HEAD is now at 0520d1c new
+13:16:22 | DEBUG | #9 DONE 0.6s
+13:16:22 | DEBUG | 
+13:16:22 | DEBUG | #10 exporting to image
+13:16:22 | DEBUG | #10 exporting layers
+13:16:22 | DEBUG | #10 exporting layers 0.5s done
+13:16:22 | DEBUG | #10 writing image sha256:e8c6594e93c455960afa31f12765324bd355f95a311154d4f16a7d0a4aaccbfa done
+13:16:22 | DEBUG | #10 naming to docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-code
+13:16:22 | DEBUG | #10 naming to docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-code done
+13:16:22 | DEBUG | #10 DONE 0.5s
+13:16:22 | Layer final-image-a498f59e-785a-4338-b38b-d06647ae8cad-code built successfully
+13:16:22 | Switching to commit 0520d1c877651576fe4f7549400fb29089667812
+13:16:22 | Checking if there any system dependencies
+13:16:22 | Installing system dependencies
+13:16:22 | Building system_dependencies layer
+13:16:22 | DEBUG | #0 building with "default" instance using docker driver
+13:16:22 | DEBUG | 
+13:16:22 | DEBUG | #1 [internal] load build definition from Dockerfile
+13:16:22 | DEBUG | #1 transferring dockerfile: 179B done
+13:16:22 | DEBUG | #1 DONE 0.0s
+13:16:22 | DEBUG | 
+13:16:22 | DEBUG | #2 [internal] load metadata for docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-code:latest
+13:16:22 | DEBUG | #2 DONE 0.0s
+13:16:22 | DEBUG | 
+13:16:22 | DEBUG | #3 [internal] load .dockerignore
+13:16:22 | DEBUG | #3 transferring context: 2B done
+13:16:22 | DEBUG | #3 DONE 0.0s
+13:16:22 | DEBUG | 
+13:16:22 | DEBUG | #4 [1/3] FROM docker.io/library/final-image-a498f59e-785a-4338-b38b-d06647ae8cad-code:latest
+13:16:22 | DEBUG | #4 DONE 0.1s
+13:16:22 | DEBUG | 
+13:16:23 | DEBUG | #5 [2/3] WORKDIR /opt/build
+13:16:23 | DEBUG | #5 DONE 0.1s
+13:16:23 | DEBUG | 
+13:16:23 | DEBUG | #6 [3/3] RUN DEBIAN_FRONTEND=noninteractive apt install -y npm install
+13:16:23 | DEBUG | #6 0.343 
+13:16:23 | DEBUG | #6 0.348 WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+13:16:23 | DEBUG | #6 0.348 
+13:16:26 | DEBUG | #6 0.520 Reading package lists...
+13:16:27 | DEBUG | #6 3.927 Building dependency tree...
+13:16:27 | DEBUG | #6 4.668 Reading state information...
+13:16:27 | DEBUG | #6 4.744 E: Unable to locate package install
+13:16:27 | DEBUG | #6 ERROR: process "/bin/sh -c DEBIAN_FRONTEND=noninteractive apt install -y npm install" did not complete successfully: exit code: 100
+13:16:27 | DEBUG | ------
+13:16:27 | DEBUG |  > [3/3] RUN DEBIAN_FRONTEND=noninteractive apt install -y npm install:
+13:16:27 | DEBUG | 0.343 
+13:16:27 | DEBUG | 0.348 WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+13:16:27 | DEBUG | 0.348 
+13:16:27 | DEBUG | 
+13:16:27 | DEBUG | 
+13:16:27 | DEBUG | 4.668 Reading state information...
+13:16:27 | DEBUG | 4.744 E: Unable to locate package install
+13:16:27 | DEBUG | ------
+13:16:27 | DEBUG | Dockerfile:3
+13:16:27 | DEBUG | --------------------
+13:16:27 | DEBUG |    1 |     FROM final-image-a498f59e-785a-4338-b38b-d06647ae8cad-code
+13:16:27 | DEBUG |    2 |     WORKDIR /opt/build
+13:16:27 | DEBUG |    3 | >>> RUN DEBIAN_FRONTEND=noninteractive apt install -y npm install
+13:16:27 | DEBUG |    4 |     
+13:16:27 | DEBUG | --------------------
+13:16:27 | DEBUG | ERROR: failed to build: failed to solve: process "/bin/sh -c DEBIAN_FRONTEND=noninteractive apt install -y npm install" did not complete successfully: exit code: 100
+13:16:27 | Layer None built successfully
+13:16:28 | ERROR | Deploy error

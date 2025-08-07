@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>PRICEDOC - Личный кабинет</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/lk.css">
+    <script src="js/lk.js" defer></script>
+</head>
+<body>
+    <!-- Шапка -->
+    <!-- Шапка -->
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <img src="/img/prdoclogo.svg" alt="Логотип">
+            </a>
+            
+            <div class="nav-right">
+                <div class="city-selector">
+                    <div class="city-selected">
+                        <span class="current-city clickable-city">Москва</span>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary desktop-only">Выйти</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Личный кабинет -->
+    <div class="personal-account">
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="general-tab">
+                        <i class="fas fa-home"></i>
+                        Общее
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="admin-profile-tab">
+                        <i class="fas fa-user-tie"></i>
+                        Профиль администратора
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="clinic-profile-tab">
+                        <i class="fas fa-hospital"></i>
+                        Профиль клиники
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="services-tab">
+                        <i class="fas fa-list-alt"></i>
+                        Услуги /Цены
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link active" data-tab="doctors-tab">
+                        <i class="fas fa-user-md"></i>
+                        Врачи
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="promotions-tab">
+                        <i class="fas fa-percentage"></i>
+                        Акции
+                    </a>
+                </li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="clients-tab">
+                        <i class="fas fa-users"></i>
+                        Клиенты/Записи
+                    </a>
+                </li>
+<li class="sidebar-item">
+    <a href="#" class="sidebar-link" data-tab="reviews-tab">
+        <i class="fas fa-star"></i>
+        Отзывы
+    </a>
+                </li>
+<li class="sidebar-item">
+    <a href="#" class="sidebar-link" data-tab="tariffs-tab">
+        <i class="fas fa-credit-card"></i>
+        Тарифы
+    </a>
+</li>
+                <li class="sidebar-item">
+                    <a href="#" class="sidebar-link" data-tab="stats-tab">
+                        <i class="fas fa-chart-line"></i>
+                        Статистика
+                    </a>
+                </li>
+                <li class="sidebar-item logout-link">
+                    <a href="#" class="sidebar-link">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Выйти из кабинета
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Основное содержимое -->
+        <main class="account-content">
+            <!-- Вкладка "Общее" -->
+            <div id="general-tab" class="content-tab">
+                <div class="content-header">
+                    <h1 class="content-title">Общая информация</h1>
+                    <p class="content-description">Основные данные и статистика</p>
+                </div>
+                
+                <div class="completeness-section">
+                    <div class="completeness-header">
+                        <div class="completeness-title">Заполненность профиля</div>
+                        <div class="completeness-status">75%</div>
+                    </div>
+                    <p class="completeness-description">Чем полнее заполнен профиль, тем больше клиентов смогут найти вас.</p>
+                    
+                    <div class="completeness-items">
+                        <div class="completeness-item completed">
+                            <div class="completeness-item-title">Основная информация</div>
+                            <p>Название, контакты, описание</p>
+                            <a href="#" class="completeness-item-btn">Редактировать</a>
+                        </div>
+                        
+                        <div class="completeness-item completed">
+                            <div class="completeness-item-title">Услуги и цены</div>
+                            <p>Список предоставляемых услуг</p>
+                            <a href="#" class="completeness-item-btn">Добавить</a>
+                        </div>
+                        
+                        <div class="completeness-item">
+                            <div class="completeness-item-title">Фотографии</div>
+                            <p>Фото клиники и интерьера</p>
+                            <a href="#" class="completeness-item-btn">Добавить</a>
+                        </div>
+                        
+                        <div class="completeness-item">
+                            <div class="completeness-item-title">Врачи</div>
+                            <p>Информация о специалистах</p>
+                            <a href="#" class="completeness-item-btn">Добавить</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка "Профиль администратора" -->
+            <div id="admin-profile-tab" class="content-tab">
+                <div class="content-header">
+                    <h1 class="content-title">Профиль администратора</h1>
+                    <p class="content-description">Личные данные администратора клиники</p>
+                </div>
+                
+                <form class="profile-form">
+                    <div class="form-group">
+                        <label class="form-label">ФИО</label>
+                        <input type="text" class="form-control" value="Иванов Иван Иванович">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Должность</label>
+                        <input type="text" class="form-control" value="Администратор">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Телефон</label>
+                        <input type="tel" class="form-control" value="+7 (123) 456-78-90">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" value="admin@example.com">
+                    </div>
+                    
+                    <button type="submit" class="save-btn">Сохранить изменения</button>
+                </form>
+            </div>
+
+             <!-- Вкладка "Профиль клиники" -->
+            <div id="clinic-profile-tab" class="content-tab">
+                <div class="content-header">
+                    <h1 class="content-title">Профиль клиники</h1>
+                    <p class="content-description">Управление профилями ваших клиник</p>
+                </div>
+
+                <button class="add-clinic-btn" id="add-clinic-btn">ДОБАВИТЬ КЛИНИКУ</button>
+                
+                <div class="clinics-list">
+                    <div class="clinic-card" data-clinic-id="1">
+                        <div class="clinic-name">Клиника "ЛЮДИ"</div>
+                        <div class="clinic-actions">
+                            <div class="action-btn edit-btn" title="Редактировать">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <div class="action-btn deactivate-btn active" title="Деактивировать">
+                                <i class="fas fa-eye-slash"></i>
+                            </div>
+                            <div class="action-btn delete-btn" title="Удалить">
+                                <i class="fas fa-trash"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="clinic-card" data-clinic-id="2">
+                        <div class="clinic-name">Estetic Clinic</div>
+                        <div class="clinic-actions">
+                            <div class="action-btn edit-btn" title="Редактировать">
+                                <i class="fas fa-pencil-alt"></i>
+                            </div>
+                            <div class="action-btn deactivate-btn" title="Деактивировать">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="action-btn delete-btn" title="Удалить">
+                                <i class="fas fa-trash"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка "Добавление/редактирование клиники" -->
+            <div id="edit-clinic-tab" class="content-tab" style="display: none;">
+                <div class="content-header">
+                    <h1 class="content-title" id="clinic-form-title">Добавление клиники</h1>
+                    <p class="content-description">Заполните информацию о клинике</p>
+                </div>
+
+                <form class="clinic-form" id="clinic-form">
+<div class="form-header-actions">
+    <button type="button" class="back-form-btn">
+        <i class="fas fa-arrow-left"></i> Назад
+    </button>
+    <button type="submit" class="save-btn">Сохранить</button>
+</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+    <label class="form-label">Название центра</label>
+    <input type="text" class="form-control" id="clinic-name" placeholder="Введите название клиники" required>
+</div>
+
+<div class="form-group">
+    <label class="form-label">ИНН</label>
+    <input type="text" class="form-control" id="clinic-inn" placeholder="Введите ИНН" required pattern="\d{10}|\d{12}">
+</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Логотип клиники</label>
+                            <div class="logo-upload-container">
+                                <input type="file" id="clinic-logo" accept="image/*" style="display: none;">
+                                <label for="clinic-logo" class="logo-upload-btn">
+                                    <i class="fas fa-cloud-upload-alt"></i> Выберите файл
+                                </label>
+                                <div class="logo-preview-container">
+                                    <div class="logo-preview-wrapper" style="display: none;">
+                                        <img id="logo-preview" src="#" alt="Предпросмотр логотипа">
+                                        <span class="remove-logo">&times;</span>
+                                    </div>
+                                    <p class="logo-upload-hint">JPG, PNG, размер до 2MB</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">ОГРН</label>
+                            <input type="text" class="form-control" id="clinic-ogrn" placeholder="Введите ОГРН">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-row">
+                            <label class="form-label">Адрес центра, выбор на карте</label>
+                            <input type="text" class="form-control" id="clinic-address" placeholder="Введите адрес клиники">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-row">
+                            <label class="form-label">Фотографии клиники</label>
+                            <div class="photos-upload-container">
+                                <input type="file" id="clinic-photos" accept="image/*" multiple style="display: none;">
+                                <label for="clinic-photos" class="photos-upload-btn">
+                                    <i class="fas fa-images"></i> Выберите фотографии
+                                </label>
+                                <div class="photos-preview-container" id="photos-preview">
+                                    <p class="photos-upload-hint">Можно загрузить до 10 фото. JPG, PNG, размер до 5MB</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+<div class="form-group">
+    <label class="form-label">Телефон приемной</label>
+    <input type="tel" class="form-control" id="clinic-phone" placeholder="+7 (XXX) XXX-XX-XX" required>
+</div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Дополнительный телефон</label>
+                            <input type="tel" class="form-control" id="clinic-phone-extra" placeholder="+7 (XXX) XXX-XX-XX">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Вебсайт</label>
+                            <input type="url" class="form-control" id="clinic-website" placeholder="https://example.com">
+                        </div>
+                        
+<div class="form-group">
+    <label class="form-label">Эл.почта</label>
+    <input type="email" class="form-control" id="clinic-email" placeholder="email@example.com" required>
+</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-row">
+                            <label class="form-label">Социальные сети</label>
+                            <div class="social-inputs">
+                                <input type="text" class="form-control" placeholder="WhatsApp">
+                                <input type="text" class="form-control" placeholder="Telegram">
+                                <input type="text" class="form-control" placeholder="Youtube">
+                                <input type="text" class="form-control" placeholder="VK">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Время работы</label>
+                            <input type="text" class="form-control" id="clinic-hours" placeholder="пн-пт 8:00 - 16:00">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Профиль клиники</label>
+                            <select class="form-control" id="clinic-profile">
+                                <option value="stomatology">Стоматология</option>
+                                <option value="cosmetology" selected>Косметология</option>
+                                <option value="medical-center">Медицинский центр</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-full-row">
+                            <label class="form-label">Описание центра</label>
+                            <textarea class="form-control" id="clinic-description" rows="5" placeholder="Опишите вашу клинику"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" class="save-btn">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+
+
+
+            <!-- Вкладка "Услуги / Цены" -->
+            <div id="services-tab" class="content-tab">
+                <div class="content-header">
+                    <h1 class="content-title">Услуги и цены</h1>
+                    <p class="content-description">Управление услугами и ценами ваших клиник</p>
+                </div>
+
+                <!-- Выбор клиники -->
+                <div class="clinics-selector-container">
+                    <div class="clinics-selector-horizontal">
+                        <div class="clinic-option-horizontal active" data-clinic-id="1">
+                            Клиника "ЛЮДИ"
+                            <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+                        </div>
+                        <div class="clinic-option-horizontal" data-clinic-id="2">
+                            Estetic Clinic
+                            <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+                        </div>
+                        <div class="clinic-option-horizontal" data-clinic-id="3">
+                            Новая клиника
+                            <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Преимущества клиники -->
+                <div class="services-container">
+          <h3>Преимущества клиники</h3>
+        <div class="advantages-list">
+            <div class="advantage-item active">
+                <div class="advantage-checkbox"></div>
+                <div class="advantage-name">
+                    <i class="fas fa-video"></i> Онлайн-консультация
+                </div>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-checkbox"></div>
+                <div class="advantage-name">
+                    <i class="fas fa-flask"></i> Собственная лаборатория
+                </div>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-checkbox"></div>
+                <div class="advantage-name">
+                    <i class="fas fa-cube"></i> 3D-моделирование
+                </div>
+            </div>
+            <div class="advantage-item active">
+                <div class="advantage-checkbox"></div>
+                <div class="advantage-name">
+                    <i class="fas fa-procedures"></i> Стационар
+                </div>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-checkbox"></div>
+                <div class="advantage-name">
+                    <i class="fas fa-credit-card"></i> Рассрочка
+                </div>
+            </div>
+            <div class="advantage-item">
+                <div class="advantage-checkbox"></div>
+                <div class="advantage-name">
+                    <i class="fas fa-parking"></i> Парковка
+                </div>
+            </div>
+        </div>
+    </div>
+
+                <!-- Выбор типа услуги -->
+                <div class="service-type-selector">
+                    <h3>Тип услуги</h3>
+                    <div class="service-type-buttons">
+                        <button class="service-type-btn active" data-service-type="plastic">Пластическая хирургия</button>
+                        <button class="service-type-btn" data-service-type="dental">Стоматология</button>
+                    </div>
+                </div>
+
+                <!-- Категории услуг (пластическая хирургия) -->
+                <div class="category-selector plastic-categories">
+                    <h3>Категории</h3>
+                    <div class="category-buttons">
+                        <button class="category-btn active" data-category="consultations">Консультации</button>
+                        <button class="category-btn" data-category="breast">Пластика груди</button>
+                        <button class="category-btn" data-category="face">Пластика лица</button>
+                        <button class="category-btn" data-category="body">Пластика тела</button>
+                        <button class="category-btn" data-category="liposuction">Липосакция</button>
+                        <button class="category-btn" data-category="intimate">Интимная пластика</button>
+                        <button class="category-btn" data-category="lipofilling">Липофилинг</button>
+                    </div>
+                </div>
+
+                <!-- Консультации (отображаются по умолчанию) -->
+                <div class="service-category consultations-category">
+                    <h3>Консультации врачей</h3>
+                    <div class="consultation-doctors">
+                        <!-- Врачи будут загружаться динамически -->
+                        <div class="consultation-doctor">
+                            <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                            <div class="doctor-info-small">
+                                <div class="doctor-name-small">Демченко Владимир Александрович</div>
+                                <div class="doctor-specialty-small">Пластический хирург</div>
+                            </div>
+                            <div class="doctor-price">
+                                <input type="text" class="price-input" value="5 000 руб.">
+                            </div>
+                        </div>
+                        <div class="consultation-doctor">
+                            <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                            <div class="doctor-info-small">
+                                <div class="doctor-name-small">Головач Виталий Анатольевич</div>
+                                <div class="doctor-specialty-small">Терапевт, Кардиолог</div>
+                            </div>
+                            <div class="doctor-price">
+                                <input type="text" class="price-input" value="3 500 руб.">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Пластика груди (скрыта по умолчанию) -->
+                <div class="service-category breast-category" style="display: none;">
+                    <h3>Пластика груди - основные услуги</h3>
+                    <table class="services-table">
+                        <thead>
+                            <tr>
+                                <th>Услуга</th>
+                                <th>Цена</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Восстановление груди</td>
+                                <td><input type="text" class="price-input" placeholder="не указана"></td>
+                            </tr>
+                            <tr>
+                                <td>Гинекомастия</td>
+                                <td><input type="text" class="price-input" value="180 000 руб."></td>
+                            </tr>
+                            <tr>
+                                <td>Коррекция асимметрии груди</td>
+                                <td><input type="text" class="price-input" placeholder="не указана"></td>
+                            </tr>
+                            <tr>
+                                <td>Подтяжка груди (Мастопексия)</td>
+                                <td><input type="text" class="price-input" value="350 000 руб."></td>
+                            </tr>
+                            <tr>
+                                <td>Увеличение груди (Аугментационная маммопластика)</td>
+                                <td><input type="text" class="price-input" value="300 000 руб."></td>
+                            </tr>
+                            <tr>
+                                <td>Уменьшение груди (Редукционная маммопластика)</td>
+                                <td><input type="text" class="price-input" value="350 000 руб."></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Подкатегории пластики груди -->
+                    <div class="service-subcategory" id="breast-subcategory">
+                        <h3>Детализация услуг по пластике груди</h3>
+                        <select class="subcategory-select">
+                            <option value="">Выберите подкатегорию</option>
+                            <option value="restoration">Восстановление груди</option>
+                            <option value="gynecomastia">Гинекомастия</option>
+                            <option value="asymmetry">Коррекция асимметрии груди</option>
+                            <option value="lifting">Подтяжка груди (Мастопексия)</option>
+                            <option value="augmentation">Увеличение груди (Аугментационная маммопластика)</option>
+                            <option value="reduction">Уменьшение груди (Редукционная маммопластика)</option>
+                        </select>
+
+                        <!-- Пример детализации для увеличения груди -->
+ <div class="subcategory-details augmentation-details" style="display: none;">
+    <table class="services-table">
+        <thead>
+            <tr>
+                <th class="code-column">Код</th>
+                <th>Услуга</th>
+                <th>Цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="code-column">A16.20.086</td>
+                <td>
+                    <span class="service-code">A16.20.086</span>
+                    Коррекция ареолярного комплекса молочных желез, Пластика втянутых сосков
+                </td>
+                <td><input type="text" class="price-input" value="200 000 руб."></td>
+            </tr>
+            <tr>
+                <td class="code-column">A16.20.085.001</td>
+                <td>
+                    <span class="service-code">A16.20.085.001</span>
+                    Маммопластика подгрудным доступом с применением эндопротеза, расположенного поджелезисто
+                </td>
+                <td><input type="text" class="price-input" value="50 000 руб."></td>
+            </tr>
+            <tr>
+                <td class="code-column">B01.057.003</td>
+                <td>
+                    <span class="service-code">B01.057.003</span>
+                    Прием (осмотр, консультация) врача-пластического хирурга первичный
+                </td>
+                <td><input type="text" class="price-input" value="5 000 руб."></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+                    </div>
+                </div>
+
+                <!-- Кнопка сохранения -->
+                <button class="save-prices-btn">Сохранить изменения</button>
+            </div>
+
+
+
+
+
+<!-- Вкладка "Тарифы" -->
+<div id="tariffs-tab" class="content-tab">
+    <div class="content-header">
+        <h1 class="content-title">Тарифы</h1>
+        <p class="content-description">Выберите подходящий тариф для вашей клиники</p>
+    </div>
+
+    <!-- Горизонтальный блок выбора клиники -->
+    <div class="clinics-selector-container">
+        <div class="clinics-selector-horizontal">
+            <div class="clinic-option-horizontal active" data-clinic-id="1">
+                Клиника "ЛЮДИ"
+                <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+            </div>
+            <div class="clinic-option-horizontal" data-clinic-id="2">
+                Estetic Clinic
+                <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+            </div>
+            <div class="clinic-option-horizontal" data-clinic-id="3">
+                Новая клиника
+                <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Текущий тариф -->
+    <div class="current-tariff-section">
+        <h3>Текущий тариф</h3>
+        <div class="current-tariff-card">
+            <div class="tariff-badge">Премиум</div>
+            <div class="tariff-info">
+                <div class="tariff-name">ТОП-клиника</div>
+                <div class="tariff-price">40 000 ₽/месяц</div>
+                <div class="tariff-period">Действует до: 31.12.2023</div>
+            </div>
+            <div class="tariff-features">
+                <div class="feature"><i class="fas fa-check"></i> Приоритетное размещение</div>
+                <div class="feature"><i class="fas fa-check"></i> Неограниченные услуги</div>
+                <div class="feature"><i class="fas fa-check"></i> CRM-интеграция</div>
+                <div class="feature"><i class="fas fa-check"></i> Личный менеджер</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Выбор тарифа -->
+    <div class="tariffs-selection">
+        <h3>Доступные тарифы</h3>
+        
+        <div class="tariffs-period-selector">
+            <div class="period-option active" data-period="1">1 месяц</div>
+            <div class="period-option" data-period="3">3 месяца (-5%)</div>
+            <div class="period-option" data-period="6">6 месяцев (-10%)</div>
+            <div class="period-option" data-period="12">12 месяцев (-15%)</div>
+        </div>
+        
+        <div class="tariffs-grid">
+            <!-- Базовый тариф -->
+            <div class="tariff-card">
+                <div class="tariff-header">
+                    <h4 class="tariff-title">Базовый</h4>
+                    <div class="tariff-price">
+                        <span class="monthly-price">5 000 - 10 000 ₽</span>
+                        <span class="period-price">5 000 ₽</span>
+                    </div>
+                    <div class="tariff-description">Для небольших клиник или начинающих хирургов</div>
+                </div>
+                <div class="tariff-features">
+                    <div class="feature"><i class="fas fa-check"></i> Карточка клиники с основными данными</div>
+                    <div class="feature"><i class="fas fa-check"></i> 3-5 основных услуг с ценами</div>
+                    <div class="feature"><i class="fas fa-check"></i> Базовая SEO-оптимизация</div>
+                    <div class="feature"><i class="fas fa-check"></i> До 3 фото клиники</div>
+                    <div class="feature"><i class="fas fa-check"></i> Отображение в общем каталоге</div>
+                    <div class="feature"><i class="fas fa-check"></i> Возможность получать отзывы</div>
+                </div>
+                <button class="select-tariff-btn" data-tariff="basic">Выбрать тариф</button>
+            </div>
+            
+            <!-- Стандартный тариф -->
+            <div class="tariff-card popular">
+                <div class="popular-badge">Популярный</div>
+                <div class="tariff-header">
+                    <h4 class="tariff-title">Стандартный</h4>
+                    <div class="tariff-price">
+                        <span class="monthly-price">15 000 - 25 000 ₽</span>
+                        <span class="period-price">20 000 ₽</span>
+                    </div>
+                    <div class="tariff-description">Для клиник среднего уровня</div>
+                </div>
+                <div class="tariff-features">
+                    <div class="feature"><i class="fas fa-check"></i> Все из Базового тарифа</div>
+                    <div class="feature"><i class="fas fa-check"></i> До 10 услуг с детализацией</div>
+                    <div class="feature"><i class="fas fa-check"></i> Приоритетное размещение</div>
+                    <div class="feature"><i class="fas fa-check"></i> До 10 фото и видеообзоры</div>
+                    <div class="feature"><i class="fas fa-check"></i> Интеграция с онлайн-записью</div>
+                    <div class="feature"><i class="fas fa-check"></i> До 5 врачей в профиле</div>
+                    <div class="feature"><i class="fas fa-check"></i> Аналитика просмотров</div>
+                </div>
+                <button class="select-tariff-btn" data-tariff="standard">Выбрать тариф</button>
+            </div>
+            
+            <!-- Премиум тариф -->
+            <div class="tariff-card">
+                <div class="tariff-header">
+                    <h4 class="tariff-title">Премиум</h4>
+                    <div class="tariff-price">
+                        <span class="monthly-price">30 000 - 50 000 ₽</span>
+                        <span class="period-price">40 000 ₽</span>
+                    </div>
+                    <div class="tariff-description">Для крупных клиник или сетей</div>
+                </div>
+                <div class="tariff-features">
+                    <div class="feature"><i class="fas fa-check"></i> Все из Стандартного тарифа</div>
+                    <div class="feature"><i class="fas fa-check"></i> ТОП в поиске и рекомендациях</div>
+                    <div class="feature"><i class="fas fa-check"></i> Неограниченное количество услуг</div>
+                    <div class="feature"><i class="fas fa-check"></i> Полная CRM-интеграция</div>
+                    <div class="feature"><i class="fas fa-check"></i> Личный менеджер</div>
+                    <div class="feature"><i class="fas fa-check"></i> Размещение акций на главной</div>
+                    <div class="feature"><i class="fas fa-check"></i> Публикация экспертных материалов</div>
+                    <div class="feature"><i class="fas fa-check"></i> Расширенная аналитика</div>
+                </div>
+                <button class="select-tariff-btn" data-tariff="premium">Выбрать тариф</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Дополнительные модули -->
+    <div class="modules-section">
+        <h3>Дополнительные модули</h3>
+        <div class="modules-grid">
+            <!-- Модуль чата -->
+            <div class="module-card">
+                <div class="module-header">
+                    <h4 class="module-title">Чат с клиникой</h4>
+                    <div class="module-price">5 000 - 10 000 ₽/месяц</div>
+                </div>
+                <div class="module-features">
+                    <div class="feature"><i class="fas fa-check"></i> Онлайн-чат на странице клиники</div>
+                    <div class="feature"><i class="fas fa-check"></i> Уведомления о новых сообщениях</div>
+                    <div class="feature"><i class="fas fa-check"></i> Шаблоны ответов</div>
+                </div>
+                <button class="add-module-btn" data-module="chat">Добавить модуль</button>
+            </div>
+            
+            <!-- Модуль 3D-планирования -->
+            <div class="module-card">
+                <div class="module-header">
+                    <h4 class="module-title">3D-планирование</h4>
+                    <div class="module-price">10 000 - 20 000 ₽/месяц</div>
+                </div>
+                <div class="module-features">
+                    <div class="feature"><i class="fas fa-check"></i> Интерактивное 3D-моделирование</div>
+                    <div class="feature"><i class="fas fa-check"></i> Визуализация результатов операций</div>
+                    <div class="feature"><i class="fas fa-check"></i> Интеграция с карточкой клиники</div>
+                </div>
+                <button class="add-module-btn" data-module="3d">Добавить модуль</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно оплаты -->
+<div class="payment-modal" id="payment-modal">
+    <div class="payment-content">
+        <button class="close-modal">&times;</button>
+        <h3>Оформление подписки</h3>
+        
+        <div class="payment-summary">
+            <div class="summary-item">
+                <span>Тариф:</span>
+                <span id="selected-tariff-name">Стандартный</span>
+            </div>
+            <div class="summary-item">
+                <span>Период:</span>
+                <span id="selected-period">1 месяц</span>
+            </div>
+            <div class="summary-item">
+                <span>Доп. модули:</span>
+                <span id="selected-modules">Нет</span>
+            </div>
+            <div class="summary-item total">
+                <span>Итого:</span>
+                <span id="total-price">20 000 ₽</span>
+            </div>
+        </div>
+        
+        <div class="payment-methods">
+            <h4>Способ оплаты</h4>
+            <div class="method-option active" data-method="card">
+                <i class="fab fa-cc-visa"></i>
+                <span>Банковская карта</span>
+            </div>
+            <div class="method-option" data-method="sbp">
+                <i class="fas fa-mobile-alt"></i>
+                <span>СБП (Система быстрых платежей)</span>
+            </div>
+            <div class="method-option" data-method="invoice">
+                <i class="fas fa-file-invoice"></i>
+                <span>Выставить счет</span>
+            </div>
+        </div>
+        
+        <!-- Форма для оплаты картой -->
+        <div class="card-payment-form" id="card-payment-form">
+            <div class="form-group">
+                <label>Номер карты</label>
+                <input type="text" placeholder="1234 5678 9012 3456" class="card-number">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Срок действия</label>
+                    <input type="text" placeholder="MM/ГГ" class="card-expiry">
+                </div>
+                <div class="form-group">
+                    <label>CVV/CVC</label>
+                    <input type="text" placeholder="123" class="card-cvv">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Имя владельца карты</label>
+                <input type="text" placeholder="IVAN IVANOV" class="card-name">
+            </div>
+            <button class="pay-now-btn">Оплатить сейчас</button>
+        </div>
+        
+        <!-- Форма для СБП -->
+        <div class="sbp-payment-form" id="sbp-payment-form" style="display: none;">
+            <div class="sbp-info">
+                <p>Для оплаты через СБП отсканируйте QR-код или нажмите кнопку ниже:</p>
+                <div class="qr-code-placeholder"></div>
+                <button class="open-bank-app-btn">Открыть приложение банка</button>
+            </div>
+        </div>
+        
+        <!-- Форма для выставления счета -->
+        <div class="invoice-payment-form" id="invoice-payment-form" style="display: none;">
+            <div class="form-group">
+                <label>Электронная почта для счета</label>
+                <input type="email" placeholder="billing@example.com" class="invoice-email">
+            </div>
+            <div class="form-group">
+                <label>Комментарий к счету (необязательно)</label>
+                <textarea placeholder="Дополнительная информация" class="invoice-comment"></textarea>
+            </div>
+            <button class="request-invoice-btn">Выставить счет</button>
+        </div>
+        
+        <div class="payment-terms">
+            <input type="checkbox" id="agree-terms" checked>
+            <label for="agree-terms">Я согласен с <a href="#">условиями подписки</a> и <a href="#">политикой конфиденциальности</a></label>
+        </div>
+        
+        <div class="test-period-info">
+            <i class="fas fa-info-circle"></i>
+            <span>Первые 14 дней - бесплатный тестовый период. Вы можете отменить подписку в любой момент.</span>
+        </div>
+    </div>
+</div>
+
+
+
+
+            <!-- Вкладка "Акции" -->
+            <div id="promotions-tab" class="content-tab" style="display: none;">
+                <div class="content-header">
+                    <h1 class="content-title">Акции</h1>
+                    <p class="content-description">Управление акциями ваших клиник</p>
+                </div>
+
+                <!-- Горизонтальный блок выбора клиники -->
+                <div class="clinics-selector-container">
+                    <div class="clinics-selector-horizontal">
+                        <div class="clinic-option-horizontal active" data-clinic-id="1">
+                            Клиника "ЛЮДИ"
+                            <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+                        </div>
+                        <div class="clinic-option-horizontal" data-clinic-id="2">
+                            Estetic Clinic
+                            <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+                        </div>
+                        <div class="clinic-option-horizontal" data-clinic-id="3">
+                            Новая клиника
+                            <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-doctor-btn" id="add-promotion-btn">
+                    <i class="fas fa-plus"></i> ДОБАВИТЬ АКЦИЮ
+                </button>
+
+                <!-- Список акций -->
+                <div class="promotions-list">
+                    <!-- Акции будут загружаться динамически -->
+                </div>
+            </div>
+
+            <!-- Форма добавления/редактирования акции -->
+            <div id="promotion-form-tab" class="content-tab" style="display: none;">
+                <div class="content-header">
+                    <h1 class="content-title" id="promotion-form-title">Добавление акции</h1>
+                    <p class="content-description">Заполните информацию об акции</p>
+                </div>
+
+                <form class="doctor-form" id="promotion-form">
+<div class="form-header-actions">
+    <button type="button" class="back-form-btn">
+        <i class="fas fa-arrow-left"></i> Назад
+    </button>
+    <button type="submit" class="save-btn">Сохранить</button>
+</div>
+
+                    <div class="form-group">
+                        <label class="form-label">Название акции</label>
+                        <input type="text" class="form-control" id="promotion-title" placeholder="Например: Скидка 20% на первичный прием" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Дата начала</label>
+                            <input type="date" class="form-control" id="promotion-start-date" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Дата окончания</label>
+                            <input type="date" class="form-control" id="promotion-end-date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Описание акции</label>
+                        <textarea class="form-control" id="promotion-description" rows="5" placeholder="Подробное описание акции, условия участия и т.д." required></textarea>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" class="save-btn">Сохранить акцию</button>
+                    </div>
+                </form>
+            </div>
+
+
+
+
+    <!-- Вкладка "Клиенты/Записи" -->
+   <!-- Вкладка "Клиенты/Записи" -->
+    <div id="clients-tab" class="content-tab">
+        <div class="content-header">
+            <h1 class="content-title">Клиенты и записи</h1>
+            <p class="content-description">Управление записями клиентов</p>
+        </div>
+
+        <!-- Табы выбора клиники -->
+        <div class="clinics-selector-container">
+            <div class="clinics-selector-horizontal">
+                <div class="clinic-option-horizontal active" data-clinic-id="1">
+                    Клиника "ЛЮДИ"
+                    <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+                </div>
+                <div class="clinic-option-horizontal" data-clinic-id="2">
+                    Estetic Clinic
+                    <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+                </div>
+                <div class="clinic-option-horizontal" data-clinic-id="3">
+                    Новая клиника
+                    <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Фильтры записей -->
+        <div class="appointments-filters">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label>Дата</label>
+                    <div class="date-range-container">
+                        <input type="text" class="form-control datepicker" id="date-from" placeholder="дд.мм.гггг">
+                        <span class="date-range-separator">—</span>
+                        <input type="text" class="form-control datepicker" id="date-to" placeholder="дд.мм.гггг">
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Врач</label>
+                    <select class="filter-select" id="doctor-filter">
+                        <option value="all">Все врачи</option>
+                        <option value="1">Иванов И.И.</option>
+                        <option value="2">Петрова А.С.</option>
+                        <option value="3">Сидоров В.В.</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Статус</label>
+                    <select class="filter-select" id="status-filter">
+                        <option value="all">Все статусы</option>
+                        <option value="confirmed">Подтверждена</option>
+                        <option value="pending">Ожидает подтверждения</option>
+                        <option value="canceled">Отменена</option>
+                        <option value="completed">Завершена</option>
+                    </select>
+                </div>
+                
+                <button class="filter-reset-btn" id="reset-filters">Сбросить фильтры</button>
+            </div>
+        </div>
+
+        <!-- Таблица записей -->
+        <div class="appointments-table-container">
+            <table class="appointments-table">
+                <thead>
+                    <tr>
+                        <th>Дата и время</th>
+                        <th>Клиент</th>
+                        <th>Услуга</th>
+                        <th>Врач</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-id="1" data-doctor="1" data-status="confirmed" data-date="2023-06-15" data-clinic="1">
+                        <td>15.06.2023 10:00</td>
+                        <td>Смирнова А.П.</td>
+                        <td>Консультация стоматолога</td>
+                        <td>
+                            <div class="doctor-with-photo">
+                                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                                Иванов И.И.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-badge confirmed">
+                                <i class="fas fa-check-circle status-icon"></i>
+                                Подтверждена
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                             <button class="action-btn edit-appointment-btn" title="Редактировать">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </button>
+                                <button class="action-btn cancel-btn" title="Отменить запись">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-id="2" data-doctor="1" data-status="confirmed" data-date="2023-06-15" data-clinic="1">
+                        <td>15.06.2023 11:30</td>
+                        <td>Козлов В.С.</td>
+                        <td>Лечение кариеса</td>
+                        <td>
+                            <div class="doctor-with-photo">
+                                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                                Иванов И.И.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-badge confirmed">
+                                <i class="fas fa-check-circle status-icon"></i>
+                                Подтверждена
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn edit-appointment-btn" title="Редактировать">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </button>
+                                <button class="action-btn cancel-btn" title="Отменить запись">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-id="3" data-doctor="2" data-status="pending" data-date="2023-06-16" data-clinic="1">
+                        <td>16.06.2023 14:00</td>
+                        <td>Петрова Е.В.</td>
+                        <td>Консультация косметолога</td>
+                        <td>
+                            <div class="doctor-with-photo">
+                                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                                Петрова А.С.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-badge pending">
+                                <i class="fas fa-clock status-icon"></i>
+                                Ожидает подтверждения
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn edit-appointment-btn" title="Редактировать">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </button>
+                                <button class="action-btn confirm-btn" title="Подтвердить запись">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="action-btn cancel-btn" title="Отменить запись">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-id="4" data-doctor="3" data-status="completed" data-date="2023-06-10" data-clinic="2">
+                        <td>10.06.2023 09:00</td>
+                        <td>Иванов П.С.</td>
+                        <td>Осмотр терапевта</td>
+                        <td>
+                            <div class="doctor-with-photo">
+                                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                                Сидоров В.В.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-badge completed">
+                                <i class="fas fa-check-double status-icon"></i>
+                                Завершена
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                               <button class="action-btn edit-appointment-btn" title="Редактировать">
+                                    <i class="fas fa-pencil-alt"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr data-id="5" data-doctor="2" data-status="canceled" data-date="2023-06-12" data-clinic="3">
+                        <td>12.06.2023 16:30</td>
+                        <td>Соколова М.И.</td>
+                        <td>УЗИ брюшной полости</td>
+                        <td>
+                            <div class="doctor-with-photo">
+                                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                                Петрова А.С.
+                            </div>
+                        </td>
+                        <td>
+                            <div class="status-badge canceled">
+                                <i class="fas fa-ban status-icon"></i>
+                                Отменена
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="action-btn edit-appointment-btn" title="Редактировать"> <disabled>
+                                    <i class="fas fa-pencil-alt"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Блок уведомлений Telegram -->
+        <div class="telegram-notification-section">
+            <h3>Уведомления о записях</h3>
+            <div class="email-notification">
+                <div class="email-display">
+                    <span>Email для уведомлений: </span>
+                    <strong id="current-email">clinicalyudy@mail.ru</strong>
+                    <button class="change-email-btn" id="change-email-btn">Изменить</button>
+                </div>
+                <div class="email-edit-form" id="email-edit-form">
+                    <input type="email" class="email-edit-input" id="new-email-input" value="clinicalyudy@mail.ru">
+                    <div class="email-edit-actions">
+                        <button class="save-email-btn" id="save-email-btn">Сохранить</button>
+                        <button class="cancel-email-btn" id="cancel-email-btn">Отмена</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="telegram-integration">
+                <div class="telegram-info">
+                    <p>Подключите уведомления в Telegram, получайте актуальную информацию, не отрываясь от работы с мессенджером</p>
+                    <button class="telegram-connect-btn">
+                        <i class="fab fa-telegram"></i> Войти в Telegram
+                    </button>
+                </div>
+                
+                <div class="telegram-connected-info" id="telegram-connected-info">
+                    <p><i class="fab fa-telegram"></i> Вы подписаны на уведомления</p>
+                    <p>Аккаунт Telegram: <strong>comdoc1</strong></p>
+                    <button class="telegram-disconnect-btn">
+                        Отключить уведомления
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Модальное окно редактирования записи -->
+        <div class="edit-appointment-modal" id="edit-appointment-modal">
+            <div class="edit-appointment-content">
+                <h3>Редактирование записи</h3>
+                <div class="edit-appointment-row">
+                    <label class="edit-appointment-label">Дата и время</label>
+                    <input type="datetime-local" class="edit-appointment-input" id="edit-appointment-date">
+                </div>
+                <div class="edit-appointment-row">
+                    <label class="edit-appointment-label">Врач</label>
+                    <select class="edit-appointment-input" id="edit-appointment-doctor">
+                        <option value="1">Иванов И.И.</option>
+                        <option value="2">Петрова А.С.</option>
+                        <option value="3">Сидоров В.В.</option>
+                    </select>
+                </div>
+                <div class="edit-appointment-actions">
+                    <button class="edit-appointment-btn edit-appointment-cancel" id="edit-appointment-cancel">Отмена</button>
+                    <button class="edit-appointment-btn edit-appointment-save" id="edit-appointment-save">Сохранить</button>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+<!-- Вкладка "Сатистика" -->
+<!-- Вкладка "Статистика" -->
+<div id="stats-tab" class="content-tab">
+    <div class="content-header">
+        <h1 class="content-title">Статистика</h1>
+        <p class="content-description">Анализ эффективности ваших клиник</p>
+    </div>
+
+    <!-- Горизонтальный блок выбора клиники -->
+    <div class="clinics-selector-container">
+        <div class="clinics-selector-horizontal">
+            <div class="clinic-option-horizontal active" data-clinic-id="1">
+                Клиника "ЛЮДИ"
+                <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+            </div>
+            <div class="clinic-option-horizontal" data-clinic-id="2">
+                Estetic Clinic
+                <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+            </div>
+            <div class="clinic-option-horizontal" data-clinic-id="3">
+                Новая клиника
+                <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Фильтры по дате -->
+    <div class="stats-filters">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label>Период</label>
+                <select class="filter-select" id="stats-period">
+                    <option value="week">Неделя</option>
+                    <option value="month" selected>Месяц</option>
+                    <option value="quarter">Квартал</option>
+                    <option value="year">Год</option>
+                    <option value="custom">Произвольный</option>
+                </select>
+            </div>
+            
+            <div class="filter-group" id="custom-date-range" style="display: none;">
+                <label>Диапазон дат</label>
+                <div class="date-range-container">
+                    <input type="text" class="form-control datepicker" id="stats-date-from" placeholder="дд.мм.гггг">
+                    <span class="date-range-separator">—</span>
+                    <input type="text" class="form-control datepicker" id="stats-date-to" placeholder="дд.мм.гггг">
+                </div>
+            </div>
+            
+            <button class="btn-primary" id="apply-stats-filters">Применить</button>
+        </div>
+    </div>
+
+    <!-- Основные метрики -->
+    <div class="stats-overview">
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-value">1,248</div>
+                <div class="stat-label">Просмотры профиля</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 12% за период
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-value">87</div>
+                <div class="stat-label">Звонки</div>
+                <div class="stat-change negative">
+                    <i class="fas fa-arrow-down"></i> 5% за период
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-value">42</div>
+                <div class="stat-label">Записи на прием</div>
+                <div class="stat-change positive">
+                    <i class="fas fa-arrow-up"></i> 23% за период
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-value">4.7</div>
+                <div class="stat-label">Средний рейтинг</div>
+                <div class="stat-change neutral">
+                    <i class="fas fa-minus"></i> без изменений
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Графики статистики -->
+    <div class="stats-charts">
+        <div class="chart-container">
+            <h3>Динамика просмотров</h3>
+            <div class="chart-placeholder" id="views-chart"></div>
+        </div>
+        
+        <div class="chart-container">
+            <h3>Динамика звонков</h3>
+            <div class="chart-placeholder" id="calls-chart"></div>
+        </div>
+    </div>
+
+    <!-- Популярные услуги -->
+    <div class="popular-services">
+        <h3>Популярные услуги</h3>
+        <div class="services-list">
+            <div class="service-item">
+                <div class="service-name">Консультация пластического хирурга</div>
+                <div class="service-stats">
+                    <span class="stat-value">156</span>
+                    <span class="stat-label">просмотров</span>
+                </div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-name">Липосакция</div>
+                <div class="service-stats">
+                    <span class="stat-value">98</span>
+                    <span class="stat-label">просмотров</span>
+                </div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-name">Блефаропластика</div>
+                <div class="service-stats">
+                    <span class="stat-value">76</span>
+                    <span class="stat-label">просмотров</span>
+                </div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-name">Ринопластика</div>
+                <div class="service-stats">
+                    <span class="stat-value">65</span>
+                    <span class="stat-label">просмотров</span>
+                </div>
+            </div>
+            
+            <div class="service-item">
+                <div class="service-name">Консультация косметолога</div>
+                <div class="service-stats">
+                    <span class="stat-value">54</span>
+                    <span class="stat-label">просмотров</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Популярные врачи -->
+    <div class="popular-doctors">
+        <h3>Популярные врачи</h3>
+        <div class="doctors-list">
+            <div class="doctor-stat-item">
+                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                <div class="doctor-info">
+                    <div class="doctor-name">Демченко Владимир Александрович</div>
+                    <div class="doctor-specialty">Пластический хирург</div>
+                </div>
+                <div class="doctor-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">124</span>
+                        <span class="stat-label">просмотров</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">28</span>
+                        <span class="stat-label">записей</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="doctor-stat-item">
+                <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo-small">
+                <div class="doctor-info">
+                    <div class="doctor-name">Головач Виталий Анатольевич</div>
+                    <div class="doctor-specialty">Терапевт, Кардиолог</div>
+                </div>
+                <div class="doctor-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">98</span>
+                        <span class="stat-label">просмотров</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">15</span>
+                        <span class="stat-label">записей</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Вкладка "СТАТИСТИКА" -->
+          <!-- Вкладка "Отзывы" -->
+            <div id="reviews-tab" class="content-tab">
+                <div class="content-header">
+                    <h1 class="content-title">Отзывы</h1>
+                    <p class="content-description">Управление отзывами о ваших клиниках и врачах</p>
+                </div>
+
+<div class="clinics-selector-container">
+    <div class="clinics-selector-horizontal">
+        <div class="clinic-option-horizontal active" data-clinic-id="1">
+            Клиника "ЛЮДИ"
+            <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+        </div>
+        <div class="clinic-option-horizontal" data-clinic-id="2">
+            Estetic Clinic
+            <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+        </div>
+        <div class="clinic-option-horizontal" data-clinic-id="3">
+            Новая клиника
+            <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+        </div>
+    </div>
+</div>
+
+                <!-- Фильтры отзывов -->
+                <div class="reviews-filters">
+                    <div class="filter-group">
+                        <label>Тип отзыва:</label>
+                        <select class="filter-select" id="review-type-filter">
+                            <option value="all">Все отзывы</option>
+                            <option value="clinic">О клинике</option>
+                            <option value="doctor">О врачах</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Статус:</label>
+                        <select class="filter-select" id="review-status-filter">
+                            <option value="all">Все</option>
+                            <option value="published">Опубликованные</option>
+                            <option value="moderation">На модерации</option>
+                            <option value="rejected">Отклоненные</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Рейтинг:</label>
+                        <select class="filter-select" id="review-rating-filter">
+                            <option value="all">Все</option>
+                            <option value="5">★★★★★</option>
+                            <option value="4">★★★★☆</option>
+                            <option value="3">★★★☆☆</option>
+                            <option value="2">★★☆☆☆</option>
+                            <option value="1">★☆☆☆☆</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Список отзывов -->
+                <div class="reviews-list" id="reviews-list">
+                    <!-- Отзывы будут загружаться динамически -->
+                </div>
+            </div>
+
+
+            <!-- Вкладка "Врачи" -->
+            <div id="doctors-tab" class="content-tab">
+                <div class="content-header">
+                    <h1 class="content-title">Врачи</h1>
+                    <p class="content-description">Управление врачами ваших клиник</p>
+                </div>
+
+                <!-- Горизонтальный блок выбора клиники -->
+                <div class="clinics-selector-container">
+                    <div class="clinics-selector-horizontal">
+                        <div class="clinic-option-horizontal active" data-clinic-id="1">
+                            Клиника "ЛЮДИ"
+                            <span class="clinic-address">г. Калуга, ул. Ленина, 10</span>
+                        </div>
+                        <div class="clinic-option-horizontal" data-clinic-id="2">
+                            Estetic Clinic
+                            <span class="clinic-address">г. Калуга, пр. Маркса, 25</span>
+                        </div>
+                        <div class="clinic-option-horizontal" data-clinic-id="3">
+                            Новая клиника
+                            <span class="clinic-address">г. Калуга, ул. Кирова, 15</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="add-doctor-btn" id="add-doctor-btn">
+                    <i class="fas fa-plus"></i> ДОБАВИТЬ ВРАЧА
+                </button>
+
+                <!-- Список врачей в виде сетки -->
+                <div class="doctors-list" id="doctors-list">
+                    <!-- Врачи будут загружаться динамически -->
+                </div>
+            </div>
+
+            <!-- Форма добавления/редактирования врача -->
+            <div id="doctor-form-tab" class="content-tab" style="display: none;">
+                <div class="content-header">
+                    <h1 class="content-title">Добавление врача</h1>
+                    <p class="content-description">Заполните информацию о враче</p>
+                </div>
+
+                <form class="doctor-form" id="doctor-form">
+<div class="form-header-actions">
+    <button type="button" class="back-form-btn">
+        <i class="fas fa-arrow-left"></i> Назад
+    </button>
+    <button type="submit" class="save-btn">Сохранить</button>
+</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Фото врача</label>
+                            <div class="photo-upload-container">
+                                <input type="file" id="doctor-photo" accept="image/*" style="display: none;">
+                                <label for="doctor-photo" class="photo-upload-btn">
+                                    <i class="fas fa-cloud-upload-alt"></i> Выберите фото
+                                </label>
+                                <div class="photo-preview-container" style="display: none;">
+                                    <img id="photo-preview" src="#" alt="Предпросмотр фото">
+                                    <span class="remove-photo">&times;</span>
+                                </div>
+                                <p class="photo-upload-hint">JPG, PNG, размер до 2MB</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">ФИО</label>
+                            <input type="text" class="form-control" id="last-name" placeholder="Фамилия" required>
+                            <input type="text" class="form-control" style="margin-top: 10px;" id="first-name" placeholder="Имя" required>
+                            <input type="text" class="form-control" style="margin-top: 10px;" id="middle-name" placeholder="Отчество">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Год начала практики (для расчета стажа)</label>
+                            <input type="number" class="form-control" id="practice-start-year" placeholder="Год">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Ученая степень / категория</label>
+                            <input type="text" class="form-control" id="qualification" placeholder="Например: Врач высшей категории">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Стоимость первичной консультации</label>
+                            <input type="text" class="form-control" id="consultation-price" placeholder="В рублях">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Специальность</label>
+                            <select class="form-control select2-specialties" id="specialties" multiple="multiple">
+                                <option value="Хирург">Хирург</option>
+                                <option value="Пластический хирург">Пластический хирург</option>
+                                <option value="Терапевт">Терапевт</option>
+                                <option value="Кардиолог">Кардиолог</option>
+                                <option value="Стоматолог">Стоматолог</option>
+                                <option value="Ортодонт">Ортодонт</option>
+                                <option value="Невролог">Невролог</option>
+                                <option value="Гинеколог">Гинеколог</option>
+                                <option value="Эндокринолог">Эндокринолог</option>
+                                <option value="Педиатр">Педиатр</option>
+                                <option value="Аллерголог">Аллерголог</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group form-full-row">
+                        <label class="form-label">Профиль лечения</label>
+                        <select class="form-control select2-specialties" id="treatment-profiles" multiple="multiple">
+                            <option value="Пластическая хирургия">Пластическая хирургия</option>
+                            <option value="Эстетическая медицина">Эстетическая медицина</option>
+                            <option value="Кардиология">Кардиология</option>
+                            <option value="Неврология">Неврология</option>
+                            <option value="Гинекология">Гинекология</option>
+                            <option value="Эндокринология">Эндокринология</option>
+                            <option value="Педиатрия">Педиатрия</option>
+                            <option value="Аллергология">Аллергология</option>
+                            <option value="Стоматология">Стоматология</option>
+                            <option value="Ортодонтия">Ортодонтия</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group form-full-row">
+                        <label class="form-label">Опыт работы</label>
+                        <div class="work-experience" id="work-experience">
+                            <!-- Опыт работы будет добавляться динамически -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-experience-btn">
+                            <i class="fas fa-plus"></i> Добавить место работы
+                        </button>
+                    </div>
+                    
+                    <div class="form-group form-full-row">
+                        <label class="form-label">Образование</label>
+                        <div class="education" id="education">
+                            <!-- Образование будет добавляться динамически -->
+                        </div>
+                        <button type="button" class="add-item-btn" id="add-education-btn">
+                            <i class="fas fa-plus"></i> Добавить образование
+                        </button>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" class="save-btn">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+<!-- Модальное окно подтверждения удаления -->
+<div class="modal-overlay" id="delete-modal">
+    <div class="modal-content">
+        <h3>Подтверждение удаления</h3>
+        <p><!-- Сообщение будет вставлено здесь --></p>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-cancel">Отмена</button>
+            <button class="modal-btn modal-btn-confirm">Удалить</button>
+        </div>
+    </div>
+</div>
+
+ <!-- Обновленные шаблоны -->
+<template id="experience-template">
+    <div class="experience-item">
+        <div class="experience-item-header">
+            <div class="input-group">
+                <input type="text" class="experience-item-title form-control" placeholder="Название учреждения">
+                <input type="text" class="experience-item-period form-control" placeholder="Срок работы">
+            </div>
+            <span class="remove-item">&times;</span>
+        </div>
+        <input type="text" class="experience-item-position form-control" placeholder="Должность">
+    </div>
+</template>
+
+<template id="education-template">
+    <div class="education-item">
+        <div class="education-item-header">
+            <div class="input-group">
+                <input type="text" class="education-item-title form-control" placeholder="Название учреждения/вуза">
+                <input type="text" class="education-item-year form-control" placeholder="Год окончания">
+            </div>
+            <span class="remove-item">&times;</span>
+        </div>
+        <input type="text" class="education-item-specialty form-control" placeholder="Направление (Лечебное дело, Хирургия)">
+        <input type="text" class="education-item-description form-control" placeholder="Тип (Базовое образование, Интернатура)">
+    </div>
+</template>
+
+    <template id="doctor-template">
+        <div class="doctor-card" data-doctor-id="">
+            <img src="https://pricedoc.ru/upload/iblock/a02/c5tsl61jttmc2vbhjy3d519iq1375q09.jpg" alt="Фото врача" class="doctor-photo">
+            <div class="doctor-info">
+                <div class="doctor-name"></div>
+                <div class="doctor-specialty"></div>
+                <div class="doctor-experience"></div>
+                <div class="doctor-reviews">
+                    <i class="fas fa-star"></i>
+                    <span class="reviews-count"></span>
+                </div>
+            </div>
+            <div class="doctor-actions">
+                <div class="action-btn edit-btn" title="Редактировать">
+                    <i class="fas fa-pencil-alt"></i>
+                </div>
+                <div class="action-btn hide-btn" title="Скрыть">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div class="action-btn delete-btn" title="Удалить">
+                    <i class="fas fa-trash"></i>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+       <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+
+
+</body>
+</html>

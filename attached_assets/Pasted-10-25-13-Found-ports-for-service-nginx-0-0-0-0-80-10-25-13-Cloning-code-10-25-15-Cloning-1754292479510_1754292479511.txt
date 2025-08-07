@@ -1,0 +1,176 @@
+10:25:13 | Found ports for service nginx: ('0.0.0.0', 80)
+10:25:13 | Cloning code
+10:25:15 | Cloning code
+10:25:17 | Building final layer
+10:25:18 | DEBUG | #0 building with "default" instance using docker driver
+10:25:18 | DEBUG | 
+10:25:18 | DEBUG | #1 [internal] load build definition from Dockerfile
+10:25:18 | DEBUG | #1 transferring dockerfile: 1.23kB done
+10:25:18 | DEBUG | #1 DONE 0.0s
+10:25:18 | DEBUG | 
+10:25:18 | DEBUG | #2 [internal] load metadata for docker.io/library/node:20-alpine
+10:25:19 | DEBUG | #2 DONE 1.2s
+10:25:19 | DEBUG | 
+10:25:19 | DEBUG | #3 [internal] load .dockerignore
+10:25:19 | DEBUG | #3 transferring context: 2B done
+10:25:19 | DEBUG | #3 DONE 0.0s
+10:25:19 | DEBUG | 
+10:25:19 | DEBUG | #4 [ 1/11] FROM docker.io/library/node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799
+10:25:19 | DEBUG | #4 resolve docker.io/library/node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 done
+10:25:19 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 0B / 42.99MB 0.1s
+10:25:19 | DEBUG | #4 sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 0B / 1.26MB 0.1s
+10:25:19 | DEBUG | #4 sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799 7.67kB / 7.67kB done
+10:25:19 | DEBUG | #4 sha256:ae6ee91a652d927de01d550c29f863a52f1da390c89df95f3ceba256d1e62604 1.72kB / 1.72kB done
+10:25:19 | DEBUG | #4 sha256:7cdef5a331927fafa250be6166052d8599bf5eb7b014342538c2cc79b70a081f 6.42kB / 6.42kB done
+10:25:19 | DEBUG | #4 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 0B / 3.80MB 0.1s
+10:25:19 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 6.50MB / 42.99MB 0.6s
+10:25:19 | DEBUG | #4 sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 1.26MB / 1.26MB 0.5s done
+10:25:19 | DEBUG | #4 sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 3.80MB / 3.80MB 0.5s done
+10:25:19 | DEBUG | #4 extracting sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8
+10:25:19 | DEBUG | #4 sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809 0B / 445B 0.6s
+10:25:20 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 15.73MB / 42.99MB 0.7s
+10:25:20 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 19.92MB / 42.99MB 0.8s
+10:25:20 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 29.36MB / 42.99MB 0.9s
+10:25:20 | DEBUG | #4 extracting sha256:9824c27679d3b27c5e1cb00a73adb6f4f8d556994111c12db3c5d61a0c843df8 0.3s done
+10:25:20 | DEBUG | #4 ...
+10:25:20 | DEBUG | 
+10:25:20 | DEBUG | #5 [internal] load build context
+10:25:20 | DEBUG | #5 transferring context: 53.56MB 1.0s done
+10:25:20 | DEBUG | #5 DONE 1.0s
+10:25:20 | DEBUG | 
+10:25:20 | DEBUG | #4 [ 1/11] FROM docker.io/library/node:20-alpine@sha256:df02558528d3d3d0d621f112e232611aecfee7cbc654f6b375765f72bb262799
+10:25:20 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 42.99MB / 42.99MB 1.1s
+10:25:20 | DEBUG | #4 sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809 445B / 445B 0.9s done
+10:25:20 | DEBUG | #4 sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 42.99MB / 42.99MB 1.1s done
+10:25:20 | DEBUG | #4 extracting sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 0.1s
+10:25:21 | DEBUG | #4 extracting sha256:8c59d92d6fc9f01af4aaa86824be72b74bd4d940c4c46aa95d9710bfa46c975e 1.3s done
+10:25:21 | DEBUG | #4 extracting sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2
+10:25:22 | DEBUG | #4 extracting sha256:54225bd601967a0aa669ec9be621c24d8eeac874b698d55874018070898685c2 0.1s done
+10:25:22 | DEBUG | #4 extracting sha256:a9e48ad1219d4d11c6456a8db0fd5c11af46242d52edf84e17ab84a7bfd93809 done
+10:25:22 | DEBUG | #4 DONE 2.7s
+10:25:22 | DEBUG | 
+10:25:22 | DEBUG | #6 [ 2/11] RUN apk add --no-cache wget
+10:25:22 | DEBUG | #6 0.227 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+10:25:22 | DEBUG | #6 0.618 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+10:25:23 | DEBUG | #6 1.011 (1/4) Installing libunistring (1.3-r0)
+10:25:23 | DEBUG | #6 1.069 (2/4) Installing libidn2 (2.3.7-r0)
+10:25:23 | DEBUG | #6 1.117 (3/4) Installing pcre2 (10.43-r1)
+10:25:23 | DEBUG | #6 1.170 (4/4) Installing wget (1.25.0-r1)
+10:25:23 | DEBUG | #6 1.220 Executing busybox-1.37.0-r18.trigger
+10:25:23 | DEBUG | #6 1.227 OK: 13 MiB in 22 packages
+10:25:24 | DEBUG | #6 DONE 2.3s
+10:25:24 | DEBUG | 
+10:25:24 | DEBUG | #7 [ 3/11] WORKDIR /app
+10:25:24 | DEBUG | #7 DONE 0.0s
+10:25:24 | DEBUG | 
+10:25:24 | DEBUG | #8 [ 4/11] COPY package*.json ./
+10:25:24 | DEBUG | #8 DONE 0.0s
+10:25:24 | DEBUG | 
+10:25:24 | DEBUG | #9 [ 5/11] RUN npm ci
+10:25:29 | DEBUG | #9 5.006 npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+10:25:29 | DEBUG | #9 5.114 npm warn deprecated har-validator@5.1.5: this library is no longer supported
+10:25:29 | DEBUG | #9 5.311 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+10:25:33 | DEBUG | #9 8.637 npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.is
+10:25:33 | DEBUG | #9 8.689 npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.is
+10:25:33 | DEBUG | #9 9.316 npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+10:25:38 | DEBUG | #9 14.49 
+10:25:38 | DEBUG | #9 14.49 added 792 packages, and audited 793 packages in 14s
+10:25:38 | DEBUG | #9 14.49 
+10:25:38 | DEBUG | #9 14.49 148 packages are looking for funding
+10:25:38 | DEBUG | #9 14.49   run `npm fund` for details
+10:25:39 | DEBUG | #9 14.53 
+10:25:39 | DEBUG | #9 14.53 15 vulnerabilities (1 low, 12 moderate, 2 critical)
+10:25:39 | DEBUG | #9 14.53 
+10:25:39 | DEBUG | #9 14.53 To address issues that do not require attention, run:
+10:25:39 | DEBUG | #9 14.53   npm audit fix
+10:25:39 | DEBUG | #9 14.53 
+10:25:39 | DEBUG | #9 14.53 To address all issues (including breaking changes), run:
+10:25:39 | DEBUG | #9 14.53   npm audit fix --force
+10:25:39 | DEBUG | #9 14.53 
+10:25:39 | DEBUG | #9 14.53 Run `npm audit` for details.
+10:25:39 | DEBUG | #9 14.53 npm notice
+10:25:39 | DEBUG | #9 14.53 npm notice New major version of npm available! 10.8.2 -> 11.5.2
+10:25:39 | DEBUG | #9 14.53 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.5.2
+10:25:39 | DEBUG | #9 14.53 npm notice To update run: npm install -g npm@11.5.2
+10:25:39 | DEBUG | #9 14.53 npm notice
+10:25:40 | DEBUG | #9 DONE 16.0s
+10:25:40 | DEBUG | 
+10:25:40 | DEBUG | #10 [ 6/11] COPY . .
+10:25:40 | DEBUG | #10 DONE 0.1s
+10:25:40 | DEBUG | 
+10:25:40 | DEBUG | #11 [ 7/11] RUN npm run build
+10:25:40 | DEBUG | #11 0.270 
+10:25:40 | DEBUG | #11 0.270 > rest-express@1.0.0 build
+10:25:40 | DEBUG | #11 0.270 > vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+10:25:40 | DEBUG | #11 0.270 
+10:25:41 | DEBUG | #11 0.507 vite v5.4.19 building for production...
+10:25:41 | DEBUG | #11 0.570 transforming...
+10:25:41 | DEBUG | #11 0.860 Browserslist: browsers data (caniuse-lite) is 10 months old. Please run:
+10:25:41 | DEBUG | #11 0.860   npx update-browserslist-db@latest
+10:25:41 | DEBUG | #11 0.860   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+10:25:46 | DEBUG | #11 5.861 ✓ 2075 modules transformed.
+10:25:46 | DEBUG | #11 6.284 rendering chunks...
+10:25:46 | DEBUG | #11 6.298 computing gzip size...
+10:25:46 | DEBUG | #11 6.322 ../dist/public/index.html                   0.78 kB │ gzip:   0.47 kB
+10:25:46 | DEBUG | #11 6.322 ../dist/public/assets/index-Cnu4BkUM.css   88.41 kB │ gzip:  15.15 kB
+10:25:46 | DEBUG | #11 6.322 ../dist/public/assets/index-CIamN_9T.js   799.48 kB │ gzip: 220.09 kB
+10:25:46 | DEBUG | #11 6.322 
+10:25:46 | DEBUG | #11 6.322 (!) Some chunks are larger than 500 kB after minification. Consider:
+10:25:46 | DEBUG | #11 6.322 - Using dynamic import() to code-split the application
+10:25:46 | DEBUG | #11 6.322 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+10:25:46 | DEBUG | #11 6.322 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+10:25:46 | DEBUG | #11 6.322 ✓ built in 5.78s
+10:25:46 | DEBUG | #11 6.383 
+10:25:46 | DEBUG | #11 6.383   dist/index.js  205.6kb
+10:25:46 | DEBUG | #11 6.383 
+10:25:46 | DEBUG | #11 6.383 ⚡ Done in 17ms
+10:25:46 | DEBUG | #11 DONE 6.4s
+10:25:47 | DEBUG | 
+10:25:47 | DEBUG | #12 [ 8/11] RUN npm ci --only=production && npm cache clean --force
+10:25:47 | DEBUG | #12 0.347 npm warn config only Use `--omit=dev` to omit dev dependencies from the install.
+10:25:52 | DEBUG | #12 5.010 npm warn deprecated har-validator@5.1.5: this library is no longer supported
+10:25:52 | DEBUG | #12 5.360 npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+10:25:52 | DEBUG | #12 5.462 npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+10:25:52 | DEBUG | #12 5.529 npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+10:25:56 | DEBUG | #12 9.368 
+10:25:56 | DEBUG | #12 9.368 added 694 packages, and audited 695 packages in 9s
+10:25:56 | DEBUG | #12 9.368 
+10:25:56 | DEBUG | #12 9.368 136 packages are looking for funding
+10:25:56 | DEBUG | #12 9.368   run `npm fund` for details
+10:25:56 | DEBUG | #12 9.375 
+10:25:56 | DEBUG | #12 9.375 7 vulnerabilities (1 low, 4 moderate, 2 critical)
+10:25:56 | DEBUG | #12 9.375 
+10:25:56 | DEBUG | #12 9.375 To address issues that do not require attention, run:
+10:25:56 | DEBUG | #12 9.375   npm audit fix
+10:25:56 | DEBUG | #12 9.375 
+10:25:56 | DEBUG | #12 9.375 To address all issues (including breaking changes), run:
+10:25:56 | DEBUG | #12 9.375   npm audit fix --force
+10:25:56 | DEBUG | #12 9.375 
+10:25:56 | DEBUG | #12 9.375 Run `npm audit` for details.
+10:25:56 | DEBUG | #12 9.549 npm warn using --force Recommended protections disabled.
+10:25:57 | DEBUG | #12 DONE 11.0s
+10:25:58 | DEBUG | 
+10:25:58 | DEBUG | #13 [ 9/11] RUN addgroup -g 1001 -S nodejs
+10:25:58 | DEBUG | #13 DONE 0.1s
+10:25:58 | DEBUG | 
+10:25:58 | DEBUG | #14 [10/11] RUN adduser -S nodejs -u 1001
+10:25:58 | DEBUG | #14 DONE 0.4s
+10:25:58 | DEBUG | 
+10:25:58 | DEBUG | #15 [11/11] RUN mkdir -p uploads && chown -R nodejs:nodejs uploads
+10:25:58 | DEBUG | #15 DONE 0.4s
+10:25:59 | DEBUG | 
+10:25:59 | DEBUG | #16 exporting to image
+10:25:59 | DEBUG | #16 exporting layers
+10:26:04 | DEBUG | #16 exporting layers 5.3s done
+10:26:04 | DEBUG | #16 writing image sha256:63fb0a53ebaed15b7f22a3e8543644b2a11bd18d569c14d9355b0274f60e9b77 done
+10:26:04 | DEBUG | #16 naming to docker.io/library/final-image-85a6b219-1f2e-466a-8071-9f7ee454f6f7-build done
+10:26:04 | DEBUG | #16 DONE 5.4s
+10:26:04 | Layer final-image-85a6b219-1f2e-466a-8071-9f7ee454f6f7-build built successfully
+10:26:04 | Search for the port on which the application is running
+10:26:04 | App ports found: 3000
+10:26:04 | Requesting SSL certificates for superarbitrag1000-ai-pricedoc-de73.twc1.net
+10:26:04 | Setting up nginx
+10:26:04 | Checking HTTP GET on found ports
+10:26:04 | WARNING | Cannot get HTTP 200 for domain superarbitrag1000-ai-pricedoc-de73.twc1.net
+10:26:04 | Cloning code
+10:26:06 | Deployment successfully completed 🎉
